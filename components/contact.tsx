@@ -1,6 +1,8 @@
+"use client";
+
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
-import { ArrowUpRight, Mail, Github, Linkedin, FileText } from "lucide-react";
-import { SectionHeading } from "./section-heading";
+import { SectionHeader } from "./section-header";
 import { Reveal } from "./reveal";
 import { CopyEmail } from "./copy-email";
 
@@ -9,32 +11,34 @@ export function Contact() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="py-20 sm:py-28"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 aurora"
-      />
+      <div className="frame">
+        <SectionHeader label="Contact" meta="Open inbox" />
 
-      <div className="container-page relative">
-        <SectionHeading
-          index="07"
-          eyebrow="Contact"
-          title="Hiring, collaborating, or just curious? The inbox is open."
-          description="Best path: email. I read every message and reply within 24 hours."
-        />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
+          {/* Primary: email card */}
+          <Reveal className="card-strong relative flex flex-col gap-6 p-7 sm:p-8">
+            <div className="flex items-center justify-between">
+              <span className="mono-meta flex items-center gap-2">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal-green" />
+                Primary channel
+              </span>
+              <span className="mono-meta">{profile.availability}</span>
+            </div>
 
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="card-surface relative flex flex-col gap-8 p-8 sm:p-10">
-            <div className="flex flex-col gap-1">
-              <span className="section-label">Primary</span>
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-3">
+              <p className="text-[15px] text-fg-muted">
+                The best way to reach me is email. I read every message and try
+                to reply within a day.
+              </p>
+              <div className="flex flex-wrap items-baseline gap-3">
                 <a
                   href={`mailto:${profile.email}?subject=Hi%20Elton`}
-                  className="group inline-flex items-baseline gap-2 font-serif text-3xl text-fg transition-colors hover:text-accent sm:text-4xl"
+                  className="group inline-flex items-baseline gap-2 font-serif text-[1.75rem] font-medium text-fg transition-colors hover:text-accent sm:text-[2rem]"
                 >
                   <Mail
-                    size={20}
+                    size={18}
                     className="translate-y-1 text-fg-subtle transition-colors group-hover:text-accent"
                   />
                   {profile.email}
@@ -43,46 +47,36 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="grid gap-6 border-t border-border-subtle pt-6 sm:grid-cols-3">
-              <ContactRow
-                icon={<FileText size={14} />}
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle sm:grid-cols-3">
+              <ChannelLink
+                icon={<Download size={14} />}
                 label="Résumé"
                 value="Download PDF"
                 href={profile.resumePath}
                 external
               />
-              <ContactRow
+              <ChannelLink
                 icon={<Github size={14} />}
                 label="GitHub"
-                value="View repositories"
+                value="View profile"
                 href={profile.github}
                 external
               />
-              <ContactRow
+              <ChannelLink
                 icon={<Linkedin size={14} />}
                 label="LinkedIn"
-                value="Connect with me"
+                value="Connect"
                 href={profile.linkedin}
                 external
               />
             </div>
           </Reveal>
 
-          <Reveal className="flex flex-col justify-between gap-6">
-            <div className="card-surface flex flex-col gap-3 p-7">
-              <span className="section-label">Currently</span>
-              <p className="text-[15px] leading-relaxed text-fg">
-                B.S. Computer Science graduate from Winthrop University.
-                Actively building Nexus and Pathfinder-X.
-              </p>
-              <p className="text-[14px] leading-relaxed text-fg-muted">
-                Based in the United States.
-              </p>
-            </div>
-
-            <div className="card-surface flex flex-col gap-3 p-7">
-              <span className="section-label">Open to</span>
-              <ul className="flex flex-col gap-2.5 text-[14.5px] text-fg">
+          {/* Side: open-to card */}
+          <Reveal className="flex flex-col gap-4">
+            <div className="card-strong flex flex-col gap-3 p-6 sm:p-7">
+              <span className="mono-meta">Open to</span>
+              <ul className="flex flex-col gap-2 text-[14px] text-fg">
                 {[
                   "Full-time software engineering roles",
                   "Backend, platform, or full-stack positions",
@@ -98,6 +92,15 @@ export function Contact() {
                 ))}
               </ul>
             </div>
+
+            <div className="card flex flex-col gap-2 p-6 sm:p-7">
+              <span className="mono-meta">Currently</span>
+              <p className="text-[14px] leading-relaxed text-fg-muted">
+                Graduated from Winthrop University with a B.S. in Computer
+                Science and a minor in Chemistry. Actively building Nexus and
+                Pathfinder-X.
+              </p>
+            </div>
           </Reveal>
         </div>
       </div>
@@ -105,7 +108,7 @@ export function Contact() {
   );
 }
 
-function ContactRow({
+function ChannelLink({
   icon,
   label,
   value,
@@ -123,19 +126,19 @@ function ContactRow({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="group flex items-start justify-between gap-3 border-b border-border-subtle pb-4 transition-colors hover:border-border-strong sm:border-b-0 sm:pb-0"
+      className="group flex items-start justify-between gap-3 bg-bg-elevated p-4 transition-colors hover:bg-bg-subtle"
     >
       <div className="flex flex-col gap-1">
-        <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-fg-subtle">
+        <span className="mono-meta flex items-center gap-2">
           {icon}
           {label}
         </span>
-        <span className="text-[15px] text-fg transition-colors group-hover:text-accent">
+        <span className="text-[14px] text-fg transition-colors group-hover:text-accent">
           {value}
         </span>
       </div>
       <ArrowUpRight
-        size={16}
+        size={14}
         className="mt-1 text-fg-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
       />
     </a>

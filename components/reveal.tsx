@@ -14,7 +14,7 @@ type Props = {
 export function Reveal({
   children,
   delay = 0,
-  y = 16,
+  y = 12,
   className,
   as = "div",
 }: Props) {
@@ -26,11 +26,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{
-        duration: 0.6,
-        ease: [0.16, 1, 0.3, 1],
-        delay,
-      }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay }}
       className={className}
     >
       {children}

@@ -3,43 +3,36 @@
 @tailwind utilities;
 
 /* -------------------------------------------------------------
-   Theme tokens.
-   Each color is an "R G B" triplet so Tailwind's /<alpha> syntax
-   keeps working. Light values live in :root, dark overrides in .dark.
+   Theme tokens. Light is the default; .dark overrides.
    ------------------------------------------------------------- */
 :root {
   --font-sans: "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: ui-serif, Georgia, serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
-  /* LIGHT — warm, editorial, premium */
-  --bg: 250 250 247;             /* #fafaf7 — warm off-white */
-  --bg-elevated: 255 255 255;    /* pure white for elevation */
-  --bg-subtle: 244 244 240;      /* slight warmth for sections */
+  --bg: 250 250 247;
+  --bg-elevated: 255 255 255;
+  --bg-subtle: 244 244 240;
 
   --border-subtle: 232 232 224;
   --border: 212 212 204;
   --border-strong: 168 168 160;
 
-  --fg: 24 24 27;                /* #18181b — near-black */
+  --fg: 24 24 27;
   --fg-muted: 82 82 91;
   --fg-subtle: 113 113 122;
   --fg-dim: 161 161 170;
 
-  /* accent shifts deeper in light mode for AA contrast on white */
-  --accent: 184 118 61;          /* #b8763d — deeper copper */
+  --accent: 184 118 61;
   --accent-bright: 217 152 96;
   --accent-deep: 139 89 40;
 
-  --signal-green: 22 163 74;     /* #16a34a — saturated emerald */
-
-  --shadow-color: 24 24 27;
+  --signal-green: 22 163 74;
   color-scheme: light;
 }
 
 .dark {
-  /* DARK — distinctive warm near-black with copper accent */
-  --bg: 10 10 12;                /* #0a0a0c */
+  --bg: 10 10 12;
   --bg-elevated: 17 17 20;
   --bg-subtle: 22 22 26;
 
@@ -47,162 +40,132 @@
   --border: 38 38 44;
   --border-strong: 54 54 64;
 
-  --fg: 244 244 245;             /* #f4f4f5 */
+  --fg: 244 244 245;
   --fg-muted: 161 161 170;
   --fg-subtle: 113 113 122;
   --fg-dim: 82 82 91;
 
-  --accent: 232 169 107;         /* #e8a96b — warm copper */
+  --accent: 232 169 107;
   --accent-bright: 243 192 138;
   --accent-deep: 184 118 61;
 
-  --signal-green: 92 212 154;    /* #5cd49a — softer for dark */
-
-  --shadow-color: 0 0 0;
+  --signal-green: 92 212 154;
   color-scheme: dark;
 }
 
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 html {
   scroll-behavior: smooth;
   background-color: rgb(var(--bg));
 }
 
+/* Body uses Inter — CV-grade density and legibility. Serif reserved for
+   display headings and the name only. */
 body {
   background-color: rgb(var(--bg));
   color: rgb(var(--fg));
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11", "ss03";
+  font-feature-settings: "kern", "liga", "calt", "ss01", "cv11";
+  font-size: 15px;
+  line-height: 1.55;
   text-rendering: optimizeLegibility;
 }
 
-/* selection */
-::selection {
-  background: rgb(var(--accent) / 0.28);
-  color: rgb(var(--fg));
-}
+::selection { background: rgb(var(--accent) / 0.28); color: rgb(var(--fg)); }
 
-/* scrollbar — minimal, theme-aware */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--border));
   border-radius: 8px;
   border: 2px solid rgb(var(--bg));
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--border-strong));
-}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--border-strong)); }
 
-/* focus ring */
 *:focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* shared utilities */
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-12;
-  }
-  .container-narrow {
-    @apply mx-auto w-full max-w-4xl px-6 sm:px-8 lg:px-12;
-  }
-  .section-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted;
-  }
-  .heading-display {
-    @apply font-serif text-balance leading-[0.95] tracking-tightest;
-  }
-  .heading-sans {
-    @apply font-sans text-balance leading-tight tracking-tight;
-  }
-  .link-underline {
-    @apply relative inline-flex items-center gap-1.5 text-fg transition-colors hover:text-accent;
-  }
-  .link-underline::after {
-    content: "";
-    @apply absolute -bottom-0.5 left-0 right-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-300;
-  }
-  .link-underline:hover::after {
-    @apply scale-x-100;
-  }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-border bg-bg-elevated px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-muted;
-  }
-  .card-surface {
-    @apply rounded-2xl border border-border bg-bg-elevated/60 backdrop-blur-sm;
-  }
+  border-radius: 2px;
 }
 
 /* -------------------------------------------------------------
-   Ambient backdrops — theme-aware.
-   Dark mode: rich aurora + grain + noise overlay.
-   Light mode: very subtle warm wash, no noise (cleaner editorial).
+   Utility classes for the dossier layout
    ------------------------------------------------------------- */
-.bg-grain {
-  background-image:
-    radial-gradient(circle at 20% 0%, rgb(var(--accent) / 0.08), transparent 45%),
-    radial-gradient(circle at 80% 30%, rgb(120 80 200 / 0.06), transparent 50%);
-}
-.dark .bg-grain {
-  background-image:
-    radial-gradient(circle at 20% 0%, rgb(var(--accent) / 0.10), transparent 45%),
-    radial-gradient(circle at 80% 30%, rgb(120 80 200 / 0.08), transparent 50%);
-}
+@layer components {
+  /* Page-wide content frame */
+  .frame {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
 
-/* Noise overlay is dark-mode-only — overlays don't read well on light. */
-.bg-noise {
-  background-image: none;
-}
-.dark .bg-noise {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.35'/></svg>");
-  background-size: 160px 160px;
-  mix-blend-mode: overlay;
-}
+  /* Display serif (Newsreader) headings */
+  .display {
+    @apply font-serif tracking-tight;
+    font-feature-settings: "kern";
+  }
 
-.glow-line {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgb(var(--accent) / 0.5) 35%,
-    rgb(var(--accent) / 0.5) 65%,
-    transparent 100%
-  );
-}
+  /* Tiny uppercase mono — used for spec rows, badges, marginalia */
+  .mono-meta {
+    @apply font-mono text-[10.5px] uppercase tracking-[0.18em] text-fg-subtle;
+  }
 
-.aurora {
-  background: conic-gradient(
-    from 220deg at 50% 50%,
-    rgb(var(--accent) / 0.10),
-    rgb(120 80 200 / 0.06),
-    rgb(var(--signal-green) / 0.05),
-    rgb(var(--accent) / 0.10)
-  );
-  filter: blur(80px);
-}
-.dark .aurora {
-  background: conic-gradient(
-    from 220deg at 50% 50%,
-    rgb(var(--accent) / 0.14),
-    rgb(120 80 200 / 0.10),
-    rgb(var(--signal-green) / 0.07),
-    rgb(var(--accent) / 0.14)
-  );
-}
+  /* Section header band: number + label + tag */
+  .section-band {
+    @apply mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border-subtle pb-4 sm:mb-14 sm:pb-6;
+  }
+  .section-band .left {
+    @apply flex items-baseline gap-4;
+  }
+  .section-band .num {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-fg-subtle;
+  }
+  .section-band .name {
+    @apply font-sans text-[20px] font-semibold tracking-tight text-fg sm:text-[22px];
+  }
 
-.underline-pulse {
-  background: linear-gradient(90deg, transparent, rgb(var(--accent)), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2.5s linear infinite;
+  /* Cards and panels */
+  .card {
+    @apply rounded-xl border border-border-subtle bg-bg-elevated/70 backdrop-blur-[2px];
+  }
+  .card-strong {
+    @apply rounded-xl border border-border bg-bg-elevated;
+  }
+
+  /* Inline tag chip */
+  .chip {
+    @apply inline-flex items-center rounded-md border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-muted;
+  }
+  .chip-accent {
+    @apply inline-flex items-center rounded-md border border-accent/30 bg-accent/[0.08] px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent;
+  }
+
+  /* Quiet inline link */
+  .inline-link {
+    @apply underline decoration-fg-dim/40 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent/60;
+  }
+
+  /* Status badge for projects */
+  .badge-shipped {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-signal-green/40 bg-signal-green/[0.10] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-signal-green;
+  }
+  .badge-progress {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/[0.10] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-accent;
+  }
+  .badge-concept {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-subtle px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-fg-muted;
+  }
+
+  /* Achievement bullet */
+  .achv {
+    @apply relative pl-5 text-[14.5px] leading-relaxed text-fg-muted;
+  }
+  .achv::before {
+    content: "";
+    @apply absolute left-1 top-[10px] inline-block h-1 w-1 rounded-full bg-accent;
+  }
+
+  /* Engineered divider rule with corner ticks */
+  .arch-rule {
+    @apply relative h-px w-full bg-border-subtle;
+  }
 }

@@ -7,10 +7,12 @@ import { profile } from "@/lib/data";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { label: "Work", href: "#work" },
+  { label: "Summary", href: "#summary" },
+  { label: "Focus", href: "#focus" },
   { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Research", href: "#research" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -19,7 +21,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,32 +32,34 @@ export function Nav() {
       className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
           ? "border-b border-border-subtle bg-bg/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+          : "border-b border-transparent"
       }`}
     >
       <nav
         aria-label="Primary"
-        className="container-page flex h-14 items-center justify-between"
+        className="frame flex h-14 items-center justify-between"
       >
         <a
           href="#top"
-          className="group flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-fg-muted hover:text-fg"
+          className="group flex items-center gap-2.5"
         >
           <span
             aria-hidden
-            className="inline-flex h-5 w-5 items-center justify-center rounded-sm border border-border bg-bg-elevated text-[10px] font-bold text-accent"
+            className="inline-flex h-6 w-6 items-center justify-center rounded border border-border bg-bg-elevated font-mono text-[10px] font-bold text-accent"
           >
             ES
           </span>
-          <span className="hidden sm:inline">elton.sakyi</span>
+          <span className="font-sans text-[14px] font-semibold tracking-tight text-fg group-hover:text-accent">
+            Elton Sakyi
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-md px-3 py-1.5 text-[13px] text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg"
+                className="rounded-md px-2.5 py-1.5 font-sans text-[12.5px] font-medium text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg"
               >
                 {l.label}
               </a>
@@ -68,7 +72,7 @@ export function Nav() {
             href={profile.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-md border border-border bg-bg-elevated px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-fg transition-all hover:border-accent/60 hover:bg-bg-subtle hover:text-accent sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-md border border-border bg-bg-elevated px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-fg transition-all hover:border-accent/60 hover:text-accent sm:inline-flex"
           >
             <Download size={12} />
             Résumé
@@ -77,7 +81,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-bg-elevated text-fg-muted hover:text-fg md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-bg-elevated text-fg-muted hover:text-fg lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -93,9 +97,9 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="border-t border-border-subtle bg-bg-elevated md:hidden"
+            className="border-t border-border-subtle bg-bg-elevated lg:hidden"
           >
-            <ul className="container-page flex flex-col py-2">
+            <ul className="frame flex flex-col py-2">
               {links.map((l) => (
                 <li key={l.href}>
                   <a

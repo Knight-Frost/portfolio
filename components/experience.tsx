@@ -1,89 +1,67 @@
-import { experience, education } from "@/lib/data";
-import { SectionHeading } from "./section-heading";
+import { experience } from "@/lib/data";
+import { SectionHeader } from "./section-header";
 import { Reveal } from "./reveal";
 
 export function Experience() {
   return (
     <section
       id="experience"
-      aria-label="Experience and education"
-      className="border-b border-border-subtle py-24 sm:py-32"
+      aria-label="Experience"
+      className="border-b border-border-subtle py-20 sm:py-24"
     >
-      <div className="container-page">
-        <SectionHeading
-          index="05"
-          eyebrow="Experience & Education"
-          title="A timeline of what I've built and what I've studied."
-        />
+      <div className="frame">
+        <SectionHeader label="Experience" meta={`${experience.length} roles`} />
 
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
-          {/* timeline */}
-          <div className="relative">
-            <span className="section-label">Engineering work</span>
-            <ol className="relative mt-6 space-y-8 border-l border-border-subtle pl-6">
-              {experience.map((e, i) => (
-                <Reveal as="li" key={`${e.title}-${i}`} delay={i * 0.04}>
+        <ol className="relative space-y-4">
+          {/* Vertical rail on lg+ */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-[88px] top-2 bottom-2 hidden w-px bg-border-subtle lg:block"
+          />
+          {experience.map((e, i) => (
+            <Reveal as="li" key={`${e.title}-${i}`} delay={i * 0.04}>
+              <article className="card grid grid-cols-1 gap-4 p-5 sm:p-6 lg:grid-cols-[88px_1fr] lg:gap-8">
+                {/* Year column */}
+                <div className="relative flex items-baseline lg:items-start">
+                  <span className="mono-meta text-fg">{e.when}</span>
+                  {/* Rail dot */}
                   <span
                     aria-hidden
-                    className="absolute -left-[5px] mt-2 inline-block h-2 w-2 rounded-full border border-accent bg-bg"
-                  />
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                      {e.when}
-                    </span>
-                    <h3 className="text-[16px] font-medium text-fg">
+                    className="absolute right-[-6px] top-[6px] hidden h-2.5 w-2.5 rounded-full border border-border bg-bg-elevated lg:block"
+                  >
+                    <span className="absolute inset-[2px] rounded-full bg-accent" />
+                  </span>
+                </div>
+
+                {/* Content column */}
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="display text-[1.2rem] font-medium leading-tight text-fg sm:text-[1.3rem]">
                       {e.title}
                     </h3>
+                    <span className="font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                      {e.role}
+                    </span>
                   </div>
-                  <p className="mt-1 text-[13.5px] text-fg-muted">
-                    {e.subtitle}
-                  </p>
-                  <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-fg-muted">
-                    {e.detail}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <ul className="flex flex-col gap-1.5">
+                    {e.achievements.map((a) => (
+                      <li key={a} className="achv">
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
                     {e.tags.map((t) => (
                       <span key={t} className="chip">
                         {t}
                       </span>
                     ))}
                   </div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-
-          {/* education */}
-          <div>
-            <span className="section-label">Education</span>
-            <div className="mt-6 flex flex-col gap-4">
-              {education.map((edu, i) => (
-                <Reveal
-                  key={edu.school}
-                  delay={i * 0.05}
-                  className="card-surface p-6"
-                >
-                  <h3 className="text-[16px] font-medium text-fg">
-                    {edu.school}
-                  </h3>
-                  <p className="mt-1 text-[13.5px] text-fg-muted">
-                    {edu.degree}
-                  </p>
-                  {edu.location && (
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-fg-subtle">
-                      {edu.location}
-                    </p>
-                  )}
-                  {edu.detail && (
-                    <p className="mt-4 border-t border-border-subtle pt-4 text-[13.5px] leading-relaxed text-fg-muted">
-                      {edu.detail}
-                    </p>
-                  )}
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

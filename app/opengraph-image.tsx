@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Elton Sakyi · Software Engineer · Backend & Platform Engineering";
+export const alt = "Elton Sakyi · Software engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -12,13 +12,13 @@ export default async function OG() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0a0a0c",
-          padding: 72,
+          background: "#fafaf7",
+          padding: 96,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          color: "#f4f4f5",
-          fontFamily: "sans-serif",
+          color: "#18181b",
+          fontFamily: "serif",
         }}
       >
         {/* top meta */}
@@ -27,42 +27,42 @@ export default async function OG() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            color: "#a1a1aa",
+            color: "#71717a",
             fontSize: 18,
             letterSpacing: 4,
             textTransform: "uppercase",
             fontFamily: "monospace",
           }}
         >
-          <div style={{ width: 36, height: 2, background: "#e8a96b" }} />
-          Software Engineer · Backend & Platform
+          <div style={{ width: 36, height: 2, background: "#b8763d" }} />
+          i. Letter
         </div>
 
-        {/* name */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {/* name + role */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div
             style={{
-              fontSize: 168,
-              fontWeight: 400,
-              lineHeight: 0.95,
-              letterSpacing: -8,
-              fontFamily: "serif",
+              fontSize: 144,
+              fontWeight: 500,
+              lineHeight: 1,
+              letterSpacing: -4,
               display: "flex",
             }}
           >
-            Elton Sakyi<span style={{ color: "#e8a96b" }}>.</span>
+            Elton Sakyi<span style={{ color: "#b8763d" }}>.</span>
           </div>
           <div
             style={{
-              marginTop: 28,
-              fontSize: 32,
-              color: "#a1a1aa",
+              fontSize: 26,
+              color: "#52525b",
               maxWidth: 1000,
-              lineHeight: 1.3,
+              lineHeight: 1.4,
               display: "flex",
+              fontStyle: "italic",
             }}
           >
-            I build secure, multi-role platforms. Not just features.
+            Software engineer. Backend, schemas, permissions, ledgers, and the
+            machinery that runs when nobody is watching.
           </div>
         </div>
 
@@ -79,9 +79,9 @@ export default async function OG() {
             fontFamily: "monospace",
           }}
         >
-          <div style={{ display: "flex" }}>Winthrop University · United States</div>
-          <div style={{ display: "flex", color: "#e8a96b" }}>
-            eltonsakyi.dev
+          <div style={{ display: "flex" }}>Winthrop University · B.S. CS</div>
+          <div style={{ display: "flex", color: "#b8763d" }}>
+            elton-sakyi-portfolio.vercel.app
           </div>
         </div>
       </div>

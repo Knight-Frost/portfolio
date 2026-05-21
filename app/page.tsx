@@ -1,10 +1,12 @@
 import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { Mission } from "@/components/mission";
-import { Projects } from "@/components/projects";
+import { Identity } from "@/components/identity";
+import { Summary } from "@/components/summary";
+import { Focus } from "@/components/focus";
 import { Skills } from "@/components/skills";
+import { Projects } from "@/components/projects";
 import { Experience } from "@/components/experience";
-import { Research } from "@/components/research";
+import { Education } from "@/components/education";
+import { Writing } from "@/components/writing";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
@@ -19,12 +21,14 @@ export default function Home() {
       </a>
       <Nav />
       <main>
-        <Hero />
-        <Mission />
-        <Projects />
+        <Identity />
+        <Summary />
+        <Focus />
         <Skills />
+        <Projects />
         <Experience />
-        <Research />
+        <Education />
+        <Writing />
         <Contact />
       </main>
       <Footer />

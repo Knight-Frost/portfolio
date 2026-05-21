@@ -36,7 +36,7 @@ function applyTheme(theme: Theme) {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // We read the theme from the DOM (set by the pre-hydration script) so
   // hydration matches whatever was painted server-side.
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
@@ -86,8 +86,8 @@ export const themeInitScript = `
 (function() {
   try {
     var stored = localStorage.getItem("${STORAGE_KEY}");
-    var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    var theme = stored || (prefersLight ? "light" : "dark");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = stored || (prefersDark ? "dark" : "light");
     var root = document.documentElement;
     if (theme === "light") {
       root.classList.add("light");
@@ -96,7 +96,7 @@ export const themeInitScript = `
     }
     root.style.colorScheme = theme;
   } catch (e) {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.add("light");
   }
 })();
 `;

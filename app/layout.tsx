@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, themeInitScript } from "@/components/theme-provider";
 
@@ -9,9 +9,10 @@ const inter = Inter({
   variable: "--font-sans",
 });
 
-const serif = Instrument_Serif({
-  weight: "400",
+const serif = Newsreader({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-serif",
 });
@@ -22,16 +23,16 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const siteUrl = "https://eltonsakyi.dev";
+const siteUrl = "https://elton-sakyi-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Elton Sakyi · Software Engineer · Backend & Platform Engineering",
+    default: "Elton Sakyi · Software engineer",
     template: "%s · Elton Sakyi",
   },
   description:
-    "Elton Sakyi. Computer Science graduate from Winthrop University. I design and ship production-grade backends and multi-role platforms with RBAC, audit logging, and hardened deployments.",
+    "Elton Sakyi. Software engineer. Backend-focused full-stack work: schemas, permissions, ledgers, deployment pipelines. Laravel, React, MySQL, AWS.",
   keywords: [
     "Elton Sakyi",
     "Software Engineer",
@@ -43,7 +44,6 @@ export const metadata: Metadata = {
     "AWS",
     "Winthrop University",
     "Computer Science",
-    "Portfolio",
   ],
   authors: [{ name: "Elton Sakyi" }],
   creator: "Elton Sakyi",
@@ -51,16 +51,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Elton Sakyi · Software Engineer",
+    title: "Elton Sakyi · Software engineer",
     description:
-      "Backend & platform engineer. I build secure, multi-role systems. Not just features.",
+      "Backend-focused full-stack engineer. Schemas, permissions, ledgers, deployment pipelines.",
     siteName: "Elton Sakyi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elton Sakyi · Software Engineer",
+    title: "Elton Sakyi · Software engineer",
     description:
-      "Backend & platform engineer. I build secure, multi-role systems. Not just features.",
+      "Backend-focused full-stack engineer. Schemas, permissions, ledgers, deployment pipelines.",
   },
   robots: {
     index: true,
