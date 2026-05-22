@@ -30,17 +30,32 @@ export const spec = [
 ];
 
 /* ──────────────────────────────────────────────────────────────
-   Professional Summary — 1 sentence positioning + 5 bullets
+   Professional Summary — positioning headline + 4-card highlight grid
    ────────────────────────────────────────────────────────────── */
 export const summary = {
   headline:
     "Full-stack software engineer focused on backend platforms where reliability, permissions, and data integrity matter.",
-  bullets: [
-    "Shipped a four-role camp operations platform on Laravel + React + AWS, covering 12+ feature modules from intake through audit logging.",
-    "Architecting Nexus, a Ghana-focused property rental and double-entry-style ledger platform with Stripe-style payment primitives.",
-    "Founder of Pathfinder-X, a career and education decision-support platform built on a modular API-first backend with public data integrations.",
-    "Production deployment experience: AWS EC2 behind Nginx, PHP-FPM and PM2, GitHub Actions CI/CD on push to main.",
-    "Security hardening across common OWASP attack classes: JWT + bcrypt, RBAC, helmet, CSP, HSTS, rate limiting, NoSQL-injection sanitization.",
+  cards: [
+    {
+      key: "Shipped",
+      title: "Camp Burnt Gin",
+      body: "Four-role camp operations platform on Laravel + React + AWS, covering 12+ feature modules from intake through audit logging.",
+    },
+    {
+      key: "Architecting",
+      title: "Nexus",
+      body: "Ghana-focused property rental platform with double-entry-style ledgers and Stripe-style payment primitives.",
+    },
+    {
+      key: "Founder of",
+      title: "Pathfinder-X",
+      body: "Career and education decision-support platform built on a modular API-first backend with public data integrations.",
+    },
+    {
+      key: "Production",
+      title: "Deploy & Harden",
+      body: "AWS EC2 behind Nginx and PHP-FPM, PM2 + GitHub Actions CI/CD, OWASP-hardened APIs with JWT, RBAC, and audit logging.",
+    },
   ],
 };
 

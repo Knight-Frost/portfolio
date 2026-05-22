@@ -10,28 +10,36 @@ export function Summary() {
       className="border-b border-border-subtle py-20 sm:py-24"
     >
       <div className="frame">
-        <SectionHeader label="Professional Summary" meta="Positioning" />
+        <SectionHeader label="Professional Summary" />
 
-        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           {/* Left: positioning headline */}
-          <p className="display max-w-[24ch] text-balance text-[1.5rem] font-medium leading-[1.2] text-fg sm:text-[1.7rem]">
-            {summary.headline}
-          </p>
+          <div className="flex flex-col gap-4">
+            <p className="display max-w-[26ch] text-balance text-[1.5rem] font-medium leading-[1.2] text-fg sm:text-[1.7rem]">
+              {summary.headline}
+            </p>
+          </div>
 
-          {/* Right: bullets in two columns on lg */}
-          <ul className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
-            {summary.bullets.map((b, i) => (
-              <li
-                key={i}
-                className="card flex items-start gap-3 p-4 sm:p-5"
+          {/* Right: 4 highlight cards in a clean 2×2 grid (no orphan) */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+            {summary.cards.map((c, i) => (
+              <Reveal
+                key={c.title}
+                delay={i * 0.04}
+                className="card flex h-full flex-col gap-3 p-5"
               >
-                <span className="mt-1 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
-                <span className="text-[14px] leading-relaxed text-fg">
-                  {b}
+                <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-accent">
+                  {c.key}
                 </span>
-              </li>
+                <h3 className="display text-[18px] font-medium leading-tight text-fg">
+                  {c.title}
+                </h3>
+                <p className="text-[13.5px] leading-relaxed text-fg-muted">
+                  {c.body}
+                </p>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </Reveal>
       </div>
     </section>
