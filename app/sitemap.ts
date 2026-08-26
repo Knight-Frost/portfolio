@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/content/site";
 
+// One page, one entry. The scenes are anchors on it, not routes.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://elton-sakyi-portfolio.vercel.app",
+      url: site.url,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 1.0,
+      priority: 1,
     },
   ];
 }

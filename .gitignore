@@ -6,3 +6,11 @@ out
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Local source documents kept beside the repo, not deployed. These patterns are
+# anchored to the repo root on purpose: an unanchored `Elton_Sakyi_CV.pdf` also
+# matches public/Elton_Sakyi_CV.pdf, which the header, hero and contact section
+# all link to, so the deployed site would 404 on the resume.
+/Elton_Sakyi_CV.docx
+/Elton_Sakyi_CV.pdf
+/*.zip

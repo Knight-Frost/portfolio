@@ -1,171 +1,1530 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ==========================================================================
+   Cinematic portfolio -- global stylesheet.
 
-/* -------------------------------------------------------------
-   Theme tokens. Light is the default; .dark overrides.
-   ------------------------------------------------------------- */
+   Organised as: tokens -> reset/base -> fixed chrome -> scene scaffolding
+   -> beats -> interactive panels -> static sections -> responsive
+   -> reduced motion.
+
+   Two conventions matter here:
+
+   1. Anything the camera writes every frame (a plane's `transform`, a beat's
+      `opacity`) is deliberately NOT declared here. The rAF loop owns those
+      properties outright; declaring them in CSS too would just create a
+      specificity argument you cannot win at 60fps.
+
+   2. `--accent` is set per scene on the <section>. Every beat rule, chip and
+      metric numeral inside reads it, so a scene's colour is one declaration
+      rather than forty.
+   ========================================================================== */
+
 :root {
-  --font-sans: "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --bg: #08090b;
+  --ink: #f2efe9;
+  --ink-92: rgba(242, 239, 233, 0.92);
+  --ink-86: rgba(242, 239, 233, 0.86);
+  --ink-72: rgba(242, 239, 233, 0.72);
+  --ink-66: rgba(242, 239, 233, 0.66);
+  --ink-62: rgba(242, 239, 233, 0.62);
+  --line: rgba(242, 239, 233, 0.12);
+  --line-strong: rgba(242, 239, 233, 0.16);
+  --surface: rgba(9, 11, 13, 0.82);
 
-  --bg: 250 250 247;
-  --bg-elevated: 255 255 255;
-  --bg-subtle: 244 244 240;
+  --positive: #8fd6b4;
+  --negative: #e88f7a;
 
-  --border-subtle: 232 232 224;
-  --border: 212 212 204;
-  --border-strong: 168 168 160;
+  /* Camera dials. `--motion` is zeroed by the reduced-motion block below and
+     halved on narrow viewports; the rAF loop reads the same two numbers. */
+  --motion: 0.9;
+  --grain: 0.04;
 
-  --fg: 24 24 27;
-  --fg-muted: 82 82 91;
-  --fg-subtle: 113 113 122;
-  --fg-dim: 161 161 170;
-
-  --accent: 184 118 61;
-  --accent-bright: 217 152 96;
-  --accent-deep: 139 89 40;
-
-  --signal-green: 22 163 74;
-  color-scheme: light;
+  /* Fallback accent for scenes that do not set one (home, contact). */
+  --accent: #f5c452;
 }
 
-.dark {
-  --bg: 10 10 12;
-  --bg-elevated: 17 17 20;
-  --bg-subtle: 22 22 26;
+/* ------------------------------------------------------------ base ------- */
 
-  --border-subtle: 31 31 36;
-  --border: 38 38 44;
-  --border-strong: 54 54 64;
-
-  --fg: 244 244 245;
-  --fg-muted: 161 161 170;
-  --fg-subtle: 113 113 122;
-  --fg-dim: 82 82 91;
-
-  --accent: 232 169 107;
-  --accent-bright: 243 192 138;
-  --accent-deep: 184 118 61;
-
-  --signal-green: 92 212 154;
-  color-scheme: dark;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-
-* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
-  background-color: rgb(var(--bg));
 }
 
-/* Body uses Inter — CV-grade density and legibility. Serif reserved for
-   display headings and the name only. */
 body {
-  background-color: rgb(var(--bg));
-  color: rgb(var(--fg));
-  font-family: var(--font-sans);
-  font-feature-settings: "kern", "liga", "calt", "ss01", "cv11";
-  font-size: 15px;
-  line-height: 1.55;
-  text-rendering: optimizeLegibility;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-::selection { background: rgb(var(--accent) / 0.28); color: rgb(var(--fg)); }
-
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--border));
-  border-radius: 8px;
-  border: 2px solid rgb(var(--bg));
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--border-strong)); }
 
-*:focus-visible {
-  outline: 2px solid rgb(var(--accent));
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f5c452;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: #f5c452;
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid #f5c452;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
-/* -------------------------------------------------------------
-   Utility classes for the dossier layout
-   ------------------------------------------------------------- */
-@layer components {
-  /* Page-wide content frame */
-  .frame {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+/* Visible only to screen readers, and to keyboard users once focused. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 200ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--bg);
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes driftLight {
+  0% {
+    transform: translate3d(-2%, 1%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, 1%, 0) scale(1.04);
+  }
+}
+
+/* ----------------------------------------------------------- shell ------- */
+
+.root {
+  position: relative;
+  background: var(--bg);
+  width: 100%;
+  /* `clip` rather than `hidden`: the sticky stages inside must still be able
+     to stick, which `overflow: hidden` on an ancestor would break. */
+  overflow-x: clip;
+}
+
+/* Fixed film grain, composited with soft-light so it darkens highlights
+   without flattening the blacks.
+
+   Kept exactly viewport-sized. `mix-blend-mode` makes the browser re-blend
+   this element against its backdrop on every frame, and the cost scales with
+   its area -- so the tempting `inset: -40%` would nearly triple the most
+   expensive full-screen operation on the page. The background is a repeating
+   200px noise tile, so there is no edge to hide by bleeding outwards. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(18px, 3vw, 42px);
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.82), rgba(8, 9, 11, 0));
+  backdrop-filter: blur(6px);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.header__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5c452;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 22px);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header__link {
+  padding: 8px 10px;
+  color: var(--ink-72);
+}
+
+.header__cta {
+  padding: 9px 16px;
+  border: 1px solid rgba(242, 239, 233, 0.28);
+  border-radius: 999px;
+  background: rgba(242, 239, 233, 0.06);
+}
+
+/* Project navigator. Hidden by default; the camera loop fades it in for the
+   duration of the four project scenes and toggles pointer-events with it, so
+   it can never swallow a click while invisible. */
+.projnav {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 92;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 11, 14, 0.78);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 420ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+}
+
+.projnav__btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: transparent;
+  color: var(--ink-72);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.projnav__divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line-strong);
+  margin: 2px 4px;
+}
+
+.projnav__skip {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: rgba(242, 239, 233, 0.1);
+  color: rgba(242, 239, 233, 0.82);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ----------------------------------------------------------- stage ------- */
+
+.scene {
+  position: relative;
+}
+
+/* The pin. A tall <section> scrolls past while this child holds the viewport,
+   which is what gives the camera a long, controllable progress range. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Deliberately a plain, flat stacking context: no `perspective` property and
+   no `transform-style: preserve-3d`.
+
+   Each plane instead carries its own `perspective(...)` transform function
+   (written by the camera loop, from the scene's data-perspective). That choice
+   matters twice over:
+
+   1. Correctness. Inside a shared preserve-3d context the browser sorts
+      children by their computed 3D geometry rather than DOM order. Every plane
+      is rotated a few degrees about Y, which tilts a 2000px-wide plane far
+      enough in Z that the blurred atmosphere layer intersects the sharp
+      subject layer and punches through it along a hard seam.
+
+   2. Cost. A shared 3D context forces the whole group to be rasterised
+      together at the transformed resolution. Flat planes each keep a cached
+      blurred texture that only has to be re-composited, not re-blurred, as the
+      camera moves. */
+.planes {
+  position: absolute;
+  inset: 0;
+}
+
+/* Every depth plane.
+
+   Note what is NOT here: `will-change: transform`. These are very large,
+   heavily blurred rasters, and there are sixteen of them across the page. A
+   standing `will-change` promotes every one to its own compositor layer for
+   the lifetime of the document -- including the fourteen belonging to scenes
+   nobody is looking at, because `visibility: hidden` does not release a
+   promotion. That is enough GPU memory to lock up the compositor entirely.
+
+   The camera loop instead sets `will-change: transform` on a scene's planes
+   as it enters the viewport and clears it as the scene leaves, which is what
+   the property is actually for. */
+.plane {
+  position: absolute;
+  inset: 0;
+}
+
+/* Foreground band. A wrapper is clipped, and the image inside fills it, so the
+   clip stays fixed to the frame while the image moves within it. Promotion is
+   managed by the camera loop, as for `.plane` above. */
+.plane-clip {
+  position: absolute;
+  inset: 0;
+}
+
+.plane-clip > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vertical scrim over every scene. Dark at top and bottom to seat the fixed
+   header and the project navigator; fully transparent through the middle so
+   the artwork itself is never globally dimmed. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.62) 0%,
+    rgba(8, 9, 11, 0) 26%,
+    rgba(8, 9, 11, 0) 62%,
+    rgba(8, 9, 11, 0.7) 100%
+  );
+}
+
+.scrim--home {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.7) 0%,
+    rgba(8, 9, 11, 0) 24%,
+    rgba(8, 9, 11, 0) 58%,
+    rgba(8, 9, 11, 0.88) 100%
+  );
+}
+
+/* Independent warm bloom that drifts over the opening image, unrelated to
+   scroll -- it keeps the frame alive when the visitor is not moving. */
+.bloom {
+  position: absolute;
+  inset: -4%;
+  background: radial-gradient(45% 38% at 47% 44%, rgba(255, 214, 140, 0.16), rgba(255, 214, 140, 0) 70%);
+  mix-blend-mode: screen;
+  animation: driftLight 14s ease-in-out infinite;
+}
+
+/* FutureYou only: brightness driven by the simulator's invest/debt split. */
+.horizon {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(38% 46% at 78% 52%, rgba(245, 196, 82, 0.5), rgba(245, 196, 82, 0) 72%);
+  mix-blend-mode: screen;
+  opacity: 0.14;
+}
+
+/* --------------------------------------------------------- stage grid ---- */
+
+.stage__grid {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 3vw, 60px);
+  /* Top and bottom clear the fixed header and the project navigator. */
+  padding: 88px clamp(18px, 5vw, 70px) 96px;
+}
+
+.beatcol {
+  position: relative;
+  min-height: 340px;
+}
+
+/* ------------------------------------------------------------ beats ------ */
+
+/* All beats in a column are absolutely positioned with `top`/`bottom: auto`,
+   so each falls at the same static position and they cross-fade in place
+   rather than jumping. Opacity and translateY are written by the camera. */
+.beat {
+  position: absolute;
+  inset: auto 0 auto 0;
+  max-width: 44ch;
+  padding: 24px 26px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.8), rgba(8, 9, 11, 0.55));
+  backdrop-filter: blur(14px);
+  border-left: 2px solid var(--accent);
+  opacity: 0;
+}
+
+.beat__eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.beat__statement {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(21px, 2.3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.beat__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 4.2vw, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.beat__lede {
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.55;
+  color: rgba(242, 239, 233, 0.9);
+}
+
+.beat__body {
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: var(--ink-92);
+}
+
+.beat__aside {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+
+.beat__meta {
+  margin-top: 14px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-62);
+}
+
+/* Metrics appear only in a scene's closing beat, never as a standing bar. */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric__value {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.metric__label {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-72);
+}
+
+/* A metric rendered as one inline row, used where the closing beat has a
+   single headline number rather than three. */
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.metric-row > span:first-child {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.metric-row > span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-86);
+}
+
+/* ------------------------------------------------------------ panel ------ */
+
+.panel {
+  align-self: center;
+  border-radius: 6px;
+  border: 1px solid rgba(242, 239, 233, 0.14);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  opacity: 0;
+  /* Short viewports scroll the panel rather than clipping it. */
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel__title {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--ink-72);
+}
+
+/* The "simplified from the policy layer" style note. These demos are models,
+   not screenshots of production, and the note has to survive redesigns. */
+.panel__note {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink-66);
+}
+
+.panel__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 18px 6px;
+}
+
+.pill {
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid rgba(242, 239, 233, 0.22);
+  background: transparent;
+  color: rgba(242, 239, 233, 0.8);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.panel__summary {
+  padding: 10px 18px 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-86);
+}
+
+.panel__section {
+  padding: 14px 18px 18px;
+}
+
+.panel__foot {
+  padding: 12px 18px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+/* --- Camp: record + permission table --- */
+
+.record__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.record__id {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.record__status {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.record__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.06);
+}
+
+.record__label {
+  font-size: 13.5px;
+}
+
+.chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.audit__head {
+  margin-bottom: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(242, 239, 233, 0.64);
+}
+
+.audit__line {
+  margin-bottom: 5px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-72);
+}
+
+/* --- Wyncrest: journey strip + ledger --- */
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px 18px 8px;
+}
+
+.tick {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+
+.tick__bar {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  transition: background 220ms ease;
+}
+
+.tick__label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  transition: color 220ms ease;
+}
+
+.step__title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.step__body {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-86);
+}
+
+.ledger {
+  margin-top: 14px;
+  border-top: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 92px 96px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.06);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.ledger__row--head {
+  color: var(--ink-66);
+  letter-spacing: 0.05em;
+  border-bottom-color: rgba(242, 239, 233, 0.12);
+}
+
+.ledger__amount,
+.ledger__balance {
+  text-align: right;
+}
+
+.ledger__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.btn {
+  appearance: none;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 9px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid rgba(242, 239, 233, 0.22);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.ledger__balance-note {
+  margin-left: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink-66);
+}
+
+/* --- Pathfinder-X: decision path --- */
+
+.path__question {
+  padding: 4px 18px 12px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.path__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.path__card {
+  background: rgba(9, 11, 13, 0.92);
+  padding: 13px 16px 15px;
+}
+
+.path__source {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+
+.path__domain {
+  margin-top: 6px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+.path__note {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-72);
+}
+
+.path__foot {
+  padding: 12px 18px 15px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--ink-66);
+}
+
+/* --- FutureYou: simulator --- */
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 4px;
+}
+
+.slider {
+  display: block;
+}
+
+.slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--ink-72);
+  margin-bottom: 8px;
+}
+
+.slider__value {
+  color: #f5c452;
+}
+
+.slider input[type="range"] {
+  width: 100%;
+  accent-color: #f5c452;
+  cursor: pointer;
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.outcome {
+  background: rgba(9, 11, 13, 0.92);
+  padding: 13px 16px 15px;
+}
+
+.outcome__value {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: #f5c452;
+}
+
+.outcome__label {
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-72);
+}
+
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 46px;
+  padding: 16px 18px 0;
+}
+
+.spark__bar {
+  flex: 1;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #f5c452, rgba(245, 196, 82, 0.28));
+  transition: height 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spark__caption {
+  padding: 10px 18px 16px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--ink-66);
+}
+
+/* -------------------------------------------------------- work map ------- */
+
+.section {
+  position: relative;
+}
+
+.section__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 48px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-66);
+}
+
+.heading {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.work {
+  padding: clamp(70px, 12vh, 130px) 0 0;
+}
+
+.work__heading {
+  margin-top: 14px;
+  max-width: 20ch;
+  font-size: clamp(30px, 4.4vw, 62px);
+  line-height: 0.98;
+}
+
+.map {
+  position: relative;
+  margin: clamp(28px, 5vh, 54px) 0 0;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+}
+
+.map__base,
+.map__spot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The brightened duplicate. It is revealed through a radial mask centred on
+   the hovered chamber, so the chamber appears to light up in place rather
+   than the whole image brightening. */
+.map__spot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 340ms ease;
+}
+
+.map__spot img {
+  filter: brightness(1.45) saturate(1.15);
+}
+
+.map__hot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background: rgba(8, 9, 11, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.map__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px clamp(16px, 3vw, 30px);
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0), rgba(8, 9, 11, 0.86));
+  font-size: 14px;
+  color: var(--ink-86);
+}
+
+/* ------------------------------------------------------- approach -------- */
+
+.approach {
+  padding: clamp(90px, 16vh, 170px) 0 clamp(20px, 4vh, 50px);
+}
+
+.approach__heading {
+  margin-top: 14px;
+  max-width: 24ch;
+}
+
+/* 1px gaps over a light background draw the hairlines, so no cell needs its
+   own borders and none of them double up at the seams. */
+.approach__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  margin-top: clamp(30px, 6vh, 60px);
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.approach__cell {
+  background: var(--bg);
+  padding: 24px 22px 28px;
+}
+
+.approach__num {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.approach__step {
+  margin-top: 12px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.approach__body {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+
+/* ---------------------------------------------------------- about -------- */
+
+.about {
+  padding: clamp(90px, 16vh, 170px) 0 clamp(90px, 16vh, 170px);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(34px, 5vw, 74px);
+}
+
+.about__heading {
+  margin-top: 14px;
+  max-width: 18ch;
+}
+
+.about__body {
+  margin-top: 20px;
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.68;
+  color: var(--ink-86);
+  text-wrap: pretty;
+}
+
+.timeline {
+  margin-top: clamp(26px, 4vh, 44px);
+}
+
+.timeline__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline__when {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-66);
+}
+
+.timeline__what strong {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.timeline__what span {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-72);
+}
+
+.about__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px 22px 22px;
+}
+
+.card__title {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-66);
+  margin-bottom: 12px;
+}
+
+.card__body {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-86);
+}
+
+.card__body + .card__body {
+  margin-top: 8px;
+}
+
+.card__date {
+  color: var(--ink-62);
+}
+
+/* -------------------------------------------------------- contact -------- */
+
+.contact__beat {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 88px clamp(18px, 5vw, 70px) 96px;
+  opacity: 0;
+}
+
+.contact__email {
+  display: inline-block;
+  margin-top: clamp(24px, 4vh, 42px);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 3.4vw, 46px);
+  letter-spacing: -0.035em;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 1px;
+}
+
+.contact__actions {
+  margin-top: clamp(22px, 3.5vh, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.contact__closing {
+  margin-top: clamp(26px, 4vh, 44px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-66);
+}
+
+/* ---------------------------------------------------------- home --------- */
+
+.home__col {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 6vw;
+}
+
+/* The opening panel is a radial scrim rather than a flat fill, so the name is
+   legible from the first frame without a hard-edged box over the artwork. */
+.home__panel {
+  max-width: 780px;
+  padding: clamp(22px, 3vw, 38px) clamp(24px, 3.4vw, 44px);
+  border-radius: 4px;
+  background: radial-gradient(120% 140% at 50% 40%, rgba(8, 9, 11, 0.78), rgba(8, 9, 11, 0.42));
+  backdrop-filter: blur(12px);
+  opacity: 0;
+}
+
+.home__name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(46px, 8.6vw, 128px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.home__statement {
+  margin-top: 20px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(19px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.home__body {
+  margin: 16px auto 0;
+  max-width: 62ch;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.6;
+  color: var(--ink-86);
+  text-wrap: pretty;
+}
+
+.home__lead {
+  margin-top: 16px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-72);
+}
+
+.home__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.action {
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 239, 233, 0.35);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.action--filled {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.action--filled:hover {
+  color: var(--bg);
+}
+
+.home__facts {
+  margin-top: clamp(20px, 3vh, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-66);
+  opacity: 0;
+}
+
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(242, 239, 233, 0.6);
+  opacity: 0;
+}
+
+.cue__rule {
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(242, 239, 233, 0.65), transparent);
+  animation: cueBob 2.6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------- responsive ------ */
+
+@media (max-width: 899px) {
+  /* One column, top-aligned. The beat column shrinks so the interactive panel
+     -- the actual argument of each scene -- keeps most of the viewport. */
+  .stage__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 14px;
   }
 
-  /* Display serif (Newsreader) headings */
-  .display {
-    @apply font-serif tracking-tight;
-    font-feature-settings: "kern";
+  .beatcol {
+    min-height: 30vh;
   }
 
-  /* Tiny uppercase mono — used for spec rows, badges, marginalia */
-  .mono-meta {
-    @apply font-mono text-[10.5px] uppercase tracking-[0.18em] text-fg-subtle;
+  .panel {
+    max-height: 46vh;
   }
 
-  /* Section header band: number + label + tag */
-  .section-band {
-    @apply mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border-subtle pb-4 sm:mb-14 sm:pb-6;
-  }
-  .section-band .left {
-    @apply flex items-baseline gap-4;
-  }
-  .section-band .num {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-fg-subtle;
-  }
-  .section-band .name {
-    @apply font-sans text-[20px] font-semibold tracking-tight text-fg sm:text-[22px];
+  /* Panels come first on narrow screens for Wyncrest, where the design puts
+     the panel in the left column; source order already handles the rest. */
+  .beat {
+    max-width: none;
+    padding: 18px 20px;
   }
 
-  /* Cards and panels */
-  .card {
-    @apply rounded-xl border border-border-subtle bg-bg-elevated/70 backdrop-blur-[2px];
-  }
-  .card-strong {
-    @apply rounded-xl border border-border bg-bg-elevated;
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  /* Inline tag chip */
-  .chip {
-    @apply inline-flex items-center rounded-md border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-muted;
-  }
-  .chip-accent {
-    @apply inline-flex items-center rounded-md border border-accent/30 bg-accent/[0.08] px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent;
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Quiet inline link */
-  .inline-link {
-    @apply underline decoration-fg-dim/40 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent/60;
+  .ledger__row {
+    grid-template-columns: 64px minmax(0, 1fr) 78px 82px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header__nav {
+    font-size: 12px;
   }
 
-  /* Status badge for projects */
-  .badge-shipped {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-signal-green/40 bg-signal-green/[0.10] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-signal-green;
-  }
-  .badge-progress {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/[0.10] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-accent;
-  }
-  .badge-concept {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-subtle px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.15em] text-fg-muted;
+  .header__link {
+    padding: 8px 6px;
   }
 
-  /* Achievement bullet */
-  .achv {
-    @apply relative pl-5 text-[14.5px] leading-relaxed text-fg-muted;
-  }
-  .achv::before {
-    content: "";
-    @apply absolute left-1 top-[10px] inline-block h-1 w-1 rounded-full bg-accent;
+  .about__grid {
+    gap: 34px;
   }
 
-  /* Engineered divider rule with corner ticks */
-  .arch-rule {
-    @apply relative h-px w-full bg-border-subtle;
+  .timeline__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+/* --------------------------------------------------- reduced motion ------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Zeroing these is what makes the camera hold still: the rAF loop multiplies
+     every translate and rotation by --motion. */
+  :root {
+    --motion: 0;
+  }
+
+  .bloom,
+  .cue__rule {
+    animation: none;
+  }
+
+  .plane,
+  .plane-clip {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------ scene-specific bits ---- */
+
+.stage--contact {
+  display: grid;
+  place-items: center;
+}
+
+.scrim--pathfinder {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.68) 0%,
+    rgba(8, 9, 11, 0) 26%,
+    rgba(8, 9, 11, 0.08) 56%,
+    rgba(8, 9, 11, 0.8) 100%
+  );
+}
+
+.scrim--futureyou {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.66) 0%,
+    rgba(8, 9, 11, 0) 26%,
+    rgba(8, 9, 11, 0) 58%,
+    rgba(8, 9, 11, 0.74) 100%
+  );
+}
+
+.scrim--contact {
+  background: radial-gradient(
+    90% 80% at 50% 55%,
+    rgba(8, 9, 11, 0.55) 0%,
+    rgba(8, 9, 11, 0.86) 60%,
+    rgba(8, 9, 11, 0.96) 100%
+  );
+}
+
+/* Pathfinder is the one scene composed vertically: a narrow beat column pushed
+   to the top right, and the panel docked full-width beneath it. */
+.stage__grid--stacked {
+  grid-template-rows: 1fr auto;
+  gap: 18px;
+  padding-top: 92px;
+  padding-bottom: 92px;
+}
+
+.beatcol--wide {
+  justify-self: end;
+  align-self: start;
+  width: min(430px, 100%);
+  min-height: 0;
+}
+
+.beatcol--wide .beat {
+  inset: 0 0 auto 0;
+  max-width: none;
+  padding: 22px 24px;
+}
+
+.panel--docked {
+  align-self: end;
+  background: rgba(9, 11, 13, 0.84);
+}
+
+/* Pathfinder puts its major pills in the panel header rather than on their own
+   row, because the six result cards below already carry the visual weight. */
+.panel__head--wrap {
+  flex-wrap: wrap;
+}
+
+.panel__head-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.panel__head-pills .pill {
+  padding: 7px 13px;
+  font-size: 12px;
+}
+
+.contact__inner {
+  max-width: 820px;
+  padding: clamp(26px, 4vw, 46px);
+}
+
+.contact__heading {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: clamp(30px, 4.4vw, 62px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.contact__email {
+  border-bottom: 1px solid rgba(245, 196, 82, 0.6);
+  padding-bottom: 4px;
+  text-decoration: none;
+}
+
+@media (max-width: 899px) {
+  .stage__grid--stacked {
+    grid-template-rows: auto 1fr;
+  }
+
+  .beatcol--wide {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .beatcol--wide .beat {
+    padding: 18px 20px;
   }
 }

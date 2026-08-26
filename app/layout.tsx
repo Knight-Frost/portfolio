@@ -1,112 +1,77 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { site } from "@/content/site";
 import "./globals.css";
-import { ThemeProvider, themeInitScript } from "@/components/theme-provider";
 
-const inter = Inter({
+/**
+ * Three families, three jobs, and no serif anywhere:
+ *   Bricolage Grotesque -- display. Name, project titles, beat statements.
+ *   Manrope             -- body copy.
+ *   IBM Plex Mono       -- dates, stacks, table headers, system labels only.
+ *
+ * next/font self-hosts these and inlines the @font-face rules, so there is no
+ * render-blocking request to fonts.googleapis.com on a page whose first frame
+ * is the point.
+ */
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-display",
 });
 
-const serif = Newsreader({
+const body = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
-  variable: "--font-serif",
+  variable: "--font-body",
 });
 
-const mono = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
   variable: "--font-mono",
 });
 
-const siteUrl = "https://elton-sakyi-portfolio.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Elton Sakyi · Software engineer",
-    template: "%s · Elton Sakyi",
-  },
-  description:
-    "Elton Sakyi. Software engineer. Backend-focused full-stack work: schemas, permissions, ledgers, deployment pipelines. Laravel, React, MySQL, AWS.",
-  keywords: [
-    "Elton Sakyi",
-    "Software Engineer",
-    "Backend Developer",
-    "Full Stack",
-    "Laravel",
-    "React",
-    "TypeScript",
-    "AWS",
-    "Winthrop University",
-    "Computer Science",
-  ],
-  authors: [{ name: "Elton Sakyi" }],
-  creator: "Elton Sakyi",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    title: "Elton Sakyi · Software engineer",
-    description:
-      "Backend-focused full-stack engineer. Schemas, permissions, ledgers, deployment pipelines.",
-    siteName: "Elton Sakyi",
+    url: site.url,
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elton Sakyi · Software engineer",
-    description:
-      "Backend-focused full-stack engineer. Schemas, permissions, ledgers, deployment pipelines.",
+    title: site.title,
+    description: site.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  robots: { index: true, follow: true },
+  authors: [{ name: site.name }],
+  creator: site.name,
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0c" },
-  ],
+  // Dark only. The scenes are lit for a black ground and there is no light
+  // variant of the artwork, so offering one would be a promise the design
+  // cannot keep.
+  colorScheme: "dark",
+  themeColor: "#08090b",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${serif.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        {/*
-          FOUC-prevention: runs before React hydrates so first paint
-          matches saved/system theme. themeInitScript is a static
-          author-controlled string (no user input). Standard Next.js pattern.
-        */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <noscript>
-          <style>{`
-            [style*="opacity:0"], [style*="opacity: 0"] {
-              opacity: 1 !important;
-              transform: none !important;
-            }
-          `}</style>
-        </noscript>
-      </head>
-      <body className="min-h-screen bg-bg text-fg antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body>
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );

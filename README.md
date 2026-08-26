@@ -1,121 +1,106 @@
-# Elton Sakyi · Portfolio
+# Elton Sakyi — Portfolio
 
-A personal portfolio for **Elton Sakyi**, backend and platform engineer.
-Built as a single-page Next.js site styled like a quiet "career command center."
+A single-page, scroll-scrubbed journey through four systems: **Camp Burnt Gin**, **Wyncrest**,
+**Pathfinder-X** and **FutureYou**. Each project scene pins for several viewport heights while a
+multi-plane camera moves through a still image and short text beats cross-fade in sequence.
 
-**Live preview:** _(set after deploying)_
+Every scene also carries an **interactive module** that demonstrates the system's logic. Those
+modules are the point of the site, not decoration — a role explorer where the most privileged
+admin still cannot read a medical file, an append-only ledger that refuses a duplicate at the
+boundary, a query path that shows its sources and no invented figures, and a deterministic
+financial projection whose dial also moves the light in the scene behind it.
 
----
+Live: https://elton-sakyi-portfolio.vercel.app
 
 ## Stack
 
-- **Next.js 14.2** (App Router)
-- **React 18** + **TypeScript 5**
-- **Tailwind CSS 3.4**
-- **Framer Motion** for tasteful, reduced-motion-aware reveals
-- **Lucide React** for icons
-- **`next/font`** (Inter, Instrument Serif, JetBrains Mono) for zero layout shift
+| Concern | Choice |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19 |
+| Language | TypeScript, `strict` + `noUncheckedIndexedAccess` |
+| Styling | Hand-written CSS in `app/globals.css`. No utility framework |
+| Motion | One hand-written `requestAnimationFrame` scrubber. No animation library |
+| Images | `next/image`, five 16:9 stills reused across scenes |
+| Fonts | `next/font` — Bricolage Grotesque, Manrope, IBM Plex Mono |
+| Hosting | Vercel (static; every route is prerendered) |
 
-Deployment target: **Vercel** (zero-config).
+Dark only, by design: the scenes are lit for a black ground and there is no light variant of the
+artwork. No CMS, no database, no analytics, no chatbot.
 
----
-
-## Run it locally
-
-```bash
-pnpm install        # or: npm install / yarn install
-pnpm dev            # → http://localhost:3000
-```
-
-Production build:
+## Commands
 
 ```bash
-pnpm build
-pnpm start
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # production build
+pnpm start      # serve the production build
+pnpm typecheck  # tsc --noEmit
+pnpm lint       # eslint
 ```
 
----
+No environment variables are required, locally or for deployment.
 
-## Deploy to Vercel
+## How the camera works
 
-The site is fully static + edge-compatible. Two ways to ship it.
+`components/camera/cinematic.tsx` is the only place in the app that touches the DOM directly, and
+it does so deliberately. Plane transforms and beat opacities change on every scroll frame; routing
+those through React state would re-render the page tree sixty times a second to produce styles
+React would then have to diff. Instead the tree renders once — mostly as server components — and a
+single coalesced rAF loop writes styles onto nodes it finds by data attribute.
 
-### Option 1: Vercel CLI
+The maths is pure and lives apart, in `lib/camera.ts`: one `SHOTS` entry per scene mapping scroll
+progress to scale, translation and rotation, plus `planeTransform` for one depth layer. Those
+curves are the design's authored values; they are what makes each scene read as a specific camera
+move rather than generic parallax.
 
-```bash
-npm i -g vercel
-vercel               # follow the prompts, accept defaults
-vercel --prod        # promote to production
+The markup contract is entirely data attributes — `data-scene`, `data-origin`, `data-perspective`,
+`data-cut`, `data-plane`, `data-beat`/`data-in`/`data-out`/`data-y`, `data-reveal`. Adding a scene
+means adding markup with those attributes and a `SHOTS` entry; nothing else has to know.
+
+Two non-obvious constraints are load-bearing and documented at their call sites:
+
+- The depth planes are **not** in a shared `preserve-3d` context. Inside one, the browser sorts
+  children by 3D geometry rather than DOM order, and a few degrees of Y rotation is enough for the
+  blurred atmosphere plane to punch through the sharp subject plane. Each plane carries its own
+  `perspective(...)` transform function instead.
+- The match-cut `clip-path` is **removed** once the cut finishes, rather than left at its
+  fully-open value. Clipping that group forces the whole set of blurred, transformed planes to be
+  rasterised into one buffer, and holding that for the remaining 90% of a six-viewport scene locks
+  up the compositor.
+
+## Structure
+
+```
+app/            layout, the single page, and metadata routes (icon, OG image, sitemap)
+components/
+  camera/       the rAF scrubber
+  scenes/       one file per scene, plus the shared Scene/Stage/Plane/Beat primitives
+  modules/      the four interactive panels
+  shell/        fixed header and project navigator
+content/        site constants and all module data
+lib/            camera maths, tokens, the shared camera store
+public/media/   the five scene stills
 ```
 
-### Option 2: Vercel Dashboard
+## Accessibility and motion
 
-1. Push this folder to a new GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repo.
-3. Framework preset will auto-detect **Next.js**.
-4. Click **Deploy**. No env variables are required.
+- `prefers-reduced-motion: reduce` zeroes camera strength and depth, holds the planes on a static
+  scale, disables the match cuts, leaves beats to fade only, starts reveals visible, and makes
+  programmatic scrolls jump rather than animate.
+- A beat that has faded out drops `pointer-events` and sets `aria-hidden`, so only the legible beat
+  is reachable by pointer or screen reader.
+- The reveal animation's hidden state is applied in JavaScript, not CSS, so content stays visible if
+  the script never runs.
+- Chamber hover on the work map is wired to focus as well, so keyboard users get the same lighting
+  cue and caption.
 
-The OG image (`app/opengraph-image.tsx`) and favicon (`app/icon.tsx`) are generated at the edge.
+## Content
 
----
+All copy lives in the scene components and `content/`. It is the client's own wording and is
+intentionally verbatim, including the curly apostrophes in the hero. There are no em dashes
+anywhere in the copy, by request.
 
-## Project layout
-
-```
-portfolio/
-├── app/
-│   ├── layout.tsx              # metadata, fonts, theme, FOUC script
-│   ├── page.tsx                # single-page composition
-│   ├── globals.css             # tailwind + theme tokens (light/dark)
-│   ├── icon.tsx                # generated favicon
-│   ├── opengraph-image.tsx     # generated OG image (edge)
-│   ├── robots.ts               # robots.txt
-│   └── sitemap.ts              # sitemap.xml
-├── components/
-│   ├── nav.tsx                 # sticky nav + mobile menu
-│   ├── hero.tsx                # name, tagline, CTAs, meta strip
-│   ├── mission.tsx             # 3-column about panel
-│   ├── projects.tsx            # selected work list
-│   ├── project-card.tsx        # case-style project row
-│   ├── skills.tsx              # 8-category skills matrix
-│   ├── experience.tsx          # timeline + education
-│   ├── research.tsx            # papers + spoken languages
-│   ├── contact.tsx             # email, phone, github, linkedin
-│   ├── copy-email.tsx          # copy-to-clipboard button
-│   ├── reveal.tsx              # fade-up scroll reveal (motion-aware)
-│   ├── section-heading.tsx     # shared section header
-│   ├── theme-provider.tsx      # light/dark context + FOUC script
-│   ├── theme-toggle.tsx        # sun/moon toggle button
-│   └── footer.tsx
-├── lib/
-│   └── data.ts                 # all content as structured data
-├── public/
-│   ├── Elton_Sakyi_Resume.pdf
-│   └── favicon.svg
-└── tailwind.config.ts
-```
-
-All site content lives in `lib/data.ts`. Edit it there and the page updates.
-
----
-
-## Things to update before going live
-
-These are placeholders flagged in `lib/data.ts`:
-
-- `profile.github`: set to your real GitHub URL
-- `profile.linkedin`: set to your real LinkedIn URL
-- (Optional) `siteUrl` in `app/layout.tsx`: set to your real domain
-- (Optional) `app/sitemap.ts` and `app/robots.ts`: same
-
----
-
-## Notes on design choices
-
-- **Dark, warm near-black** background (`#0a0a0c`): premium, not the cold "dev portfolio blue."
-- **Amber/copper accent** (`#e8a96b`): distinctive among portfolios that default to indigo / teal / green.
-- **Instrument Serif** for the name only: adds editorial weight without going full editorial.
-- **No parallax, no scroll-jacking, no mouse-trailing**. Motion is restrained: fade-up reveals, subtle stagger, hover lifts.
-- **`prefers-reduced-motion`** is respected (`useReducedMotion` from Framer Motion).
-- **Light + dark theming** via CSS variables and a pre-hydration script that prevents flash-of-wrong-theme.
-- **Content over chrome**. Every section earns its space by saying something specific.
+The interactive modules are **models**, not production dumps, and each panel says so in its header.
+The role matrix and ledger entries are simplified from the real policy layer; the Pathfinder-X panel
+shows no figures at all, because inventing numbers for a data product would undercut the argument
+the panel exists to make. If those disclaimers are ever removed, the demos stop being honest.
