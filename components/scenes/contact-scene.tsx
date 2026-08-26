@@ -30,9 +30,12 @@ export function ContactScene() {
             <a className="contact__email" href={site.mailto}>
               {site.email}
             </a>
+            {/* No phone number, by choice. Email is the only direct channel,
+                and it carries the filled treatment the phone button used to
+                hold so the row still has one clear primary action. */}
             <div className="contact__actions">
-              <a className="action action--filled" href={site.tel}>
-                {site.phone}
+              <a className="action action--filled" href={site.mailto}>
+                Email me
               </a>
               <a className="action" href={site.resume} target="_blank" rel="noopener">
                 Résumé PDF
