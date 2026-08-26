@@ -437,10 +437,19 @@ button {
   color: var(--accent);
 }
 
+/* The size is authored against viewport *width*, but a beat is laid out
+   inside a pinned stage whose usable height is `100vh` minus the header and
+   navigator clearances. A long statement on a short screen therefore grows
+   downwards into the navigator with nothing to stop it.
+
+   The `min()` adds a height term that is deliberately slack: at the design's
+   target viewport the width term is still the smaller of the two, so the
+   authored size is untouched. It only takes over on genuinely short screens,
+   where shrinking the type is much better than colliding with the chrome. */
 .beat__statement {
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(21px, 2.3vw, 34px);
+  font-size: clamp(21px, min(2.3vw, 4.6vh), 34px);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }

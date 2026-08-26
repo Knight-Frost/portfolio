@@ -46,8 +46,9 @@ export function CampScene() {
             <Beat in={0.05} out={0.24} y={22}>
               <p className="beat__eyebrow">The problem</p>
               <p className="beat__statement">
-                A medically-attended camp ran 250+ applications a year on paper. Four groups needed the same record,
-                and none of them were allowed to see all of it.
+                A camp responsible for children&rsquo;s health was managing 250+ applications on paper. Parents,
+                administrators, and medical staff all needed the same camper record, but each needed a different
+                view of it.
               </p>
             </Beat>
 
