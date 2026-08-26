@@ -11,18 +11,34 @@ export function AboutSection() {
             About
           </p>
           <h2 className="heading about__heading" data-reveal>
-            A chemistry minor who kept building the systems other people had to trust.
+            I build the part that has to work.
           </h2>
           <p className="about__body" data-reveal>
-            I studied computer science at Winthrop University with a minor in chemistry, and started at USC
-            Lancaster. The lab habit stuck: define the conditions, record everything, make the result reproducible.
-            It is why my platforms lean on schemas, policies and audit trails rather than good intentions.
+            The permissions nobody should be able to bypass. The financial records nobody should be able to
+            rewrite. The workflows that must remain clear when four different roles, hundreds of decisions, and
+            real consequences collide.
+          </p>
+          {/* The short declarative lines are set apart from the body copy on
+              purpose. Left as plain paragraphs they read as orphaned fragments;
+              given the display face and full ink they read as what they are,
+              the beats the section turns on. */}
+          <p className="about__beat" data-reveal>
+            That is where I do my best work.
           </p>
           <p className="about__body" data-reveal>
-            Two of my CSCI 327 papers went at technology from the other side: what prolonged digital use does to
-            attention and memory, and what the companies building it owe their users. Both fed back into how I think
-            about consent, defaults and data.
+            I&rsquo;m a full-stack software engineer with a computer science background and a habit of thinking
+            beyond the feature in front of me. I look for the missing rule, the dangerous assumption, the broken
+            handoff, and the decision the system must be able to explain six months later.
           </p>
+          <p className="about__body" data-reveal>
+            I&rsquo;ve brought that approach to platforms for housing, insurance, career intelligence, and financial
+            decision-making. Different industries, same responsibility: turn complexity into software people can
+            understand, operate, and trust.
+          </p>
+          <div className="about__close" data-reveal>
+            <p className="about__beat about__beat--muted">I don&rsquo;t just ask whether a product works.</p>
+            <p className="about__beat">I ask whether it holds up.</p>
+          </div>
 
           <div className="timeline" data-reveal>
             <div className="timeline__row">

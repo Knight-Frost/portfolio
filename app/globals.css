@@ -1084,9 +1084,12 @@ button {
   gap: clamp(34px, 5vw, 74px);
 }
 
+/* Narrow on purpose. The headline is one short declarative sentence, so
+   letting it stack into two or three lines gives it the weight a single wide
+   line would throw away. */
 .about__heading {
   margin-top: 14px;
-  max-width: 18ch;
+  max-width: 15ch;
 }
 
 .about__body {
@@ -1095,6 +1098,37 @@ button {
   line-height: 1.68;
   color: var(--ink-86);
   text-wrap: pretty;
+}
+
+/* The section's turning lines: display face, full ink, and set larger than the
+   body so a scan down the column picks up the argument on its own. */
+.about__beat {
+  margin-top: 26px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 1.7vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* The closing couplet reads as one thought, so the two lines sit tight
+   together and the setup is dimmed to let the answer land. */
+.about__close {
+  margin-top: 30px;
+}
+
+.about__close .about__beat {
+  margin-top: 0;
+}
+
+.about__close .about__beat + .about__beat {
+  margin-top: 4px;
+}
+
+.about__beat--muted {
+  color: var(--ink-66);
 }
 
 .timeline {
