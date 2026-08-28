@@ -924,7 +924,7 @@ button {
   color: var(--ink-66);
 }
 
-/* -------------------------------------------------------- work map ------- */
+/* -------------------------------------------------------- work index ----- */
 
 .section {
   position: relative;
@@ -963,71 +963,135 @@ button {
   line-height: 0.98;
 }
 
-.map {
+.chambers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-top: clamp(28px, 5vh, 54px);
+}
+
+/* One card per system. The whole tile is the control, so the target is the
+   card rather than a small label floating on top of a picture. */
+.chamber {
   position: relative;
-  margin: clamp(28px, 5vh, 54px) 0 0;
-  border-radius: 6px;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: var(--bg);
-}
-
-.map__base,
-.map__spot img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The brightened duplicate. It is revealed through a radial mask centred on
-   the hovered chamber, so the chamber appears to light up in place rather
-   than the whole image brightening. */
-.map__spot {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 340ms ease;
-}
-
-.map__spot img {
-  filter: brightness(1.45) saturate(1.15);
-}
-
-.map__hot {
-  position: absolute;
-  transform: translate(-50%, -50%);
+  padding: 0;
   appearance: none;
   cursor: pointer;
-  border-radius: 999px;
-  background: rgba(8, 9, 11, 0.55);
-  backdrop-filter: blur(8px);
-  color: var(--ink);
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  aspect-ratio: 16 / 11;
+  color: inherit;
+  text-align: left;
+  transition:
+    border-color 260ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.map__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+.chamber:hover,
+.chamber:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-3px);
 }
 
-.map__caption {
+.chamber__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.chamber__img {
+  transition: filter 420ms ease;
+}
+
+/* The world brightens as you consider it, the same cue the old hotspot map
+   used when a chamber lit up. */
+.chamber:hover .chamber__img,
+.chamber:focus-visible .chamber__img {
+  filter: brightness(1.22) saturate(1.1);
+}
+
+.chamber__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.2) 0%,
+    rgba(8, 9, 11, 0.04) 32%,
+    rgba(8, 9, 11, 0.78) 72%,
+    rgba(8, 9, 11, 0.95) 100%
+  );
+}
+
+.chamber__body {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 22px clamp(16px, 3vw, 30px);
-  background: linear-gradient(180deg, rgba(8, 9, 11, 0), rgba(8, 9, 11, 0.86));
-  font-size: 14px;
+  padding: clamp(16px, 1.9vw, 26px);
+}
+
+.chamber__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(19px, 1.9vw, 26px);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.chamber__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.chamber__line {
+  display: block;
+  margin-top: 8px;
+  max-width: 42ch;
+  font-size: clamp(13.5px, 1vw, 15px);
+  line-height: 1.5;
   color: var(--ink-86);
+  text-wrap: pretty;
+}
+
+.chamber__meta {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-62);
+}
+
+@media (max-width: 760px) {
+  .chambers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chamber {
+    aspect-ratio: 16 / 12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamber,
+  .chamber__img {
+    transition: none;
+  }
+
+  .chamber:hover,
+  .chamber:focus-visible {
+    transform: none;
+  }
 }
 
 /* ------------------------------------------------------- approach -------- */
