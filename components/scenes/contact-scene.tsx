@@ -45,7 +45,7 @@ export function ContactScene() {
               </a>
             </div>
             <p className="contact__closing">
-              Open to full-time roles · STEM OPT eligible with 3-year work authorization
+              Open to full-time roles
             </p>
           </div>
         </Beat>

@@ -1,3 +1,5 @@
+import { PROJECT_KEYS, type ProjectKey } from "@/lib/tokens";
+
 /**
  * A tiny mutable singleton shared between the camera loop and the components
  * that need to read or write camera-adjacent values without re-rendering.
@@ -67,12 +69,38 @@ export function scrollToScene(id: string, reduced: boolean) {
   });
 }
 
-/** Scroll to the end of the current pin, skipping the rest of its beats. */
+/**
+ * Skip the rest of the current scene and arrive at the next one.
+ *
+ * The obvious implementation -- scroll to the end of the current pin -- reads
+ * as broken. It lands in the gap where the current stage has stopped sticking
+ * and the next section has not begun, so the visitor is dropped into a
+ * transitional dead zone at the tail of the scene they were already trying to
+ * leave. "Skip ahead" should mean "take me to the next thing", so it targets
+ * the next scene's opening beat, the same place the navigator chips land on.
+ */
 export function skipActiveScene(reduced: boolean) {
   const scene = cameraStore.activeScene;
   if (!scene) return;
-  window.scrollTo({
-    top: scene.offsetTop + scene.offsetHeight - window.innerHeight * 0.9,
-    behavior: reduced ? "auto" : "smooth",
-  });
+
+  // Only project scenes count as somewhere to skip *to*. `[data-scene]` also
+  // matches home and contact, and contact sits after the approach and about
+  // sections, so taking the next match blindly would leap over both of them.
+  const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+  const after = scenes.slice(scenes.indexOf(scene) + 1);
+  const next = after.find((el) => PROJECT_KEYS.includes(el.dataset.scene as ProjectKey));
+
+  if (next) {
+    const span = Math.max(1, next.offsetHeight - window.innerHeight);
+    window.scrollTo({
+      top: next.offsetTop + span * LANDING_PROGRESS,
+      behavior: reduced ? "auto" : "smooth",
+    });
+    return;
+  }
+
+  // Past the last project there is nothing left to skip into, so fall through
+  // to the section that follows the sequence.
+  const approach = document.getElementById("approach");
+  if (approach) window.scrollTo({ top: approach.offsetTop, behavior: reduced ? "auto" : "smooth" });
 }

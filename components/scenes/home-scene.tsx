@@ -52,7 +52,6 @@ export function HomeScene() {
 
           <Beat in={-0.06} out={1.05} y={26} className="home__facts">
             <span>B.S. Computer Science · Winthrop</span>
-            <span>STEM OPT eligible · 3-year work authorization</span>
             <span>Open to full-time roles</span>
           </Beat>
         </div>
