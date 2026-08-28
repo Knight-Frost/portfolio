@@ -41,15 +41,28 @@ export function requestCameraUpdate() {
 }
 
 /**
- * Scroll to a scene, landing slightly *inside* it so the camera has already
- * begun moving when the visitor arrives -- landing at exactly `offsetTop`
- * would present a motionless first frame.
+ * Scroll to a scene, landing at the point where its first text beat is fully
+ * legible.
+ *
+ * The offset is expressed in *scene progress*, not pixels, and that is the
+ * whole point. A pinned scene's progress runs across `offsetHeight - vh`,
+ * which is 520vh for the 620vh project scenes. Offsetting by a fraction of the
+ * viewport instead -- say `vh * 0.15` -- lands at progress 0.0003, which is
+ * indistinguishable from the very first frame: bare artwork, no words, and the
+ * visitor has to scroll before anything appears.
+ *
+ * Every scene's opening beat starts fading in by progress 0.06 and is fully
+ * opaque one fade window (0.05) later, so 0.12 clears all four with room to
+ * spare while still leaving most of the shot ahead of the visitor.
  */
+const LANDING_PROGRESS = 0.12;
+
 export function scrollToScene(id: string, reduced: boolean) {
   const target = document.getElementById(id);
   if (!target) return;
+  const span = Math.max(1, target.offsetHeight - window.innerHeight);
   window.scrollTo({
-    top: target.offsetTop + window.innerHeight * 0.15,
+    top: target.offsetTop + span * LANDING_PROGRESS,
     behavior: reduced ? "auto" : "smooth",
   });
 }
