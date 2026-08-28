@@ -39,7 +39,7 @@ export function FutureYouScene() {
         <div className="stage__grid" style={{ gridTemplateColumns: "minmax(0, 0.85fr) minmax(0, 1.15fr)" }}>
           <div className="beatcol">
             <Beat in={0.05} out={0.24} y={20}>
-              <p className="beat__eyebrow">The problem</p>
+              <p className="beat__eyebrow">The challenge</p>
               <p className="beat__statement">
                 Financial advice arrives as advice. People need to see the consequence of the choice before they
                 make it.

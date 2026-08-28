@@ -42,7 +42,7 @@ export function WyncrestScene() {
 
           <div className="beatcol">
             <Beat in={0.05} out={0.22} y={22}>
-              <p className="beat__eyebrow">The problem</p>
+              <p className="beat__eyebrow">The challenge</p>
               <p className="beat__statement">
                 Rent in Ghana often moves offline: cash, transfers, part payments. When money and records disagree,
                 someone loses a dispute.

@@ -44,7 +44,7 @@ export function CampScene() {
         <div className="stage__grid" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.05fr)" }}>
           <div className="beatcol">
             <Beat in={0.05} out={0.24} y={22}>
-              <p className="beat__eyebrow">The problem</p>
+              <p className="beat__eyebrow">The challenge</p>
               <p className="beat__statement">
                 A camp responsible for children&rsquo;s health was managing 250+ applications on paper. Parents,
                 administrators, and medical staff all needed the same camper record, but each needed a different

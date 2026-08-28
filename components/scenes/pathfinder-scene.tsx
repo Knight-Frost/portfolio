@@ -39,7 +39,7 @@ export function PathfinderScene() {
         <div className="stage__grid stage__grid--stacked">
           <div className="beatcol beatcol--wide">
             <Beat in={0.06} out={0.26} y={20}>
-              <p className="beat__eyebrow">The problem</p>
+              <p className="beat__eyebrow">The challenge</p>
               <p className="beat__statement">
                 Students pick majors with almost no view of what the work pays, where demand is going, or what the
                 degree returns.
