@@ -51,7 +51,7 @@ export function FutureYouScene() {
               <p className="beat__lede">
                 A decision → consequence → action loop, built and presented in a hackathon weekend.
               </p>
-              <p className="beat__meta">March 2026 · React/Vite · Laravel/PHP</p>
+              <p className="beat__meta">March 2026 · Next.js/TypeScript · PostgreSQL/Prisma</p>
             </Beat>
 
             <Beat in={0.42} out={0.7} y={20}>

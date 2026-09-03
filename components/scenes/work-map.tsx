@@ -46,7 +46,7 @@ const CHAMBERS: Chamber[] = [
     img: "/media/04-futureyou.png",
     origin: "30% 58%",
     line: "A decision, its consequence, and the action that follows, in one loop.",
-    meta: "March 2026 · React/Vite · Laravel/PHP",
+    meta: "March 2026 · Next.js/TypeScript · PostgreSQL/Prisma",
   },
 ];
 

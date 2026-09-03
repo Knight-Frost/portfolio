@@ -72,9 +72,9 @@ export function CampScene() {
             <Beat in={0.6} out={0.8} y={22}>
               <p className="beat__eyebrow">The decision that mattered</p>
               <p className="beat__body">
-                Least privilege beat convenience. A Super Admin can appoint a Medical Provider but cannot read the
-                medical file, so administration never becomes a back door into health data. Every access is written
-                to an audit trail.
+                Authority is shaped per role, not stacked. Only a super admin can read the audit trail. A clinical
+                override needs the medical role, which a plain administrator does not hold. Medical staff can open a
+                camper&rsquo;s file only while that camper is active. Every access is written to the audit trail.
               </p>
             </Beat>
 
@@ -87,7 +87,7 @@ export function CampScene() {
                 </div>
                 <div>
                   <div className="metric__value">4</div>
-                  <div className="metric__label">role-scoped portals in production</div>
+                  <div className="metric__label">role-scoped portals, intake to audit</div>
                 </div>
                 <div>
                   <div className="metric__value">12+</div>

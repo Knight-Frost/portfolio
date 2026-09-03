@@ -7,9 +7,9 @@ import { ROLES, AUDIT_EMPTY, AUDIT_MAX, accessChip, type RoleId } from "@/conten
  * Camp Burnt Gin: one camper record, four role-scoped projections of it.
  *
  * The demonstration is that switching role changes what the *record* is, not
- * which buttons are visible -- and that the most administratively privileged
- * role, Super Admin, still cannot read the medical form. Least privilege
- * beating convenience is the whole point; the blocked row is the payload.
+ * which buttons are visible, and that no single role holds everything. A plain
+ * Admin cannot authorize a clinical override or read the audit trail. Medical
+ * staff can open the file but never the roster. The blocked rows are the payload.
  */
 export function RoleExplorer() {
   const [roleId, setRoleId] = useState<RoleId>("applicant");

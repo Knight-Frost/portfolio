@@ -5,8 +5,8 @@ A single-page, scroll-scrubbed journey through four systems: **Camp Burnt Gin**,
 multi-plane camera moves through a still image and short text beats cross-fade in sequence.
 
 Every scene also carries an **interactive module** that demonstrates the system's logic. Those
-modules are the point of the site, not decoration — a role explorer where the most privileged
-admin still cannot read a medical file, an append-only ledger that refuses a duplicate at the
+modules are the point of the site, not decoration: a role explorer where no single role holds
+every power, an append-only ledger that refuses a duplicate at the
 boundary, a query path that shows its sources and no invented figures, and a deterministic
 financial projection whose dial also moves the light in the scene behind it.
 

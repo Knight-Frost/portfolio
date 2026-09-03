@@ -70,8 +70,8 @@ export function WyncrestScene() {
               <p className="beat__eyebrow">What holds it together</p>
               <div className="metrics">
                 <div>
-                  <div className="metric__value">1,080</div>
-                  <div className="metric__label">automated tests passing across the domain engines</div>
+                  <div className="metric__value">1,134</div>
+                  <div className="metric__label">automated tests across the domain engines</div>
                 </div>
                 <div>
                   <div className="metric__value">9</div>

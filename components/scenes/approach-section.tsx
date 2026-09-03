@@ -30,7 +30,7 @@ const STEPS = [
     num: "04",
     accent: ACCENT.futureyou,
     title: "Prove it, then ship it",
-    body: "Automated tests, audit trails, CI/CD to EC2 behind Nginx. Deployment is part of the design, not an afterthought.",
+    body: "Automated tests, audit trails, a CI/CD pipeline built for EC2 behind Nginx. Deployment is part of the design, not an afterthought.",
   },
 ];
 
