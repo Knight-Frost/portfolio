@@ -3,7 +3,7 @@ export const site = {
   url: "https://elton-sakyi-portfolio.vercel.app",
   title: "Elton Sakyi, software engineer",
   description:
-    "Backend-focused software engineer with 3+ years building production systems: a rental and payments platform, a records system delivered to an outside client, and a data platform built on public government data.",
+    "Backend-focused software engineer with 3+ years building production systems: a rental and payments platform, a records system delivered to an outside client, and a career and education platform in active development.",
   email: "eltonsakyi@proton.me",
   mailto: "mailto:eltonsakyi@proton.me?subject=Hello%20Elton",
   linkedin: "https://www.linkedin.com/in/elton-sakyi/",

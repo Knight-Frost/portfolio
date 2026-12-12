@@ -69,8 +69,18 @@ export default async function ProjectPage({ params }: Params) {
             {p.story.map((para) => (
               <p key={para.slice(0, 32)}>{para}</p>
             ))}
+            {p.behind && (
+              <>
+                <h2 className="project-story__heading">Behind the product</h2>
+                {p.behind.map((para) => (
+                  <p key={para.slice(0, 32)}>{para}</p>
+                ))}
+              </>
+            )}
+            {p.status && <p className="project-status">{p.status}</p>}
           </div>
           <aside className="project-side" aria-label={`${p.name} at a glance`}>
+            <p className="project-side__label">{p.factsLabel ?? "Highlights"}</p>
             {p.facts.map((f) => (
               <p key={f.figure} className="fact">
                 <span className="fact__figure">{f.figure}</span>
@@ -78,7 +88,7 @@ export default async function ProjectPage({ params }: Params) {
               </p>
             ))}
             <div className="project-stack">
-              <p className="project-stack__label">Built with</p>
+              <p className="project-side__label">Technical stack</p>
               <ul className="chips">
                 {p.stack.map((s) => (
                   <li key={s}>{s}</li>

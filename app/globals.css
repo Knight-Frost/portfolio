@@ -1070,13 +1070,34 @@ img {
   color: var(--text-soft);
 }
 
-.project-story p:first-child {
+.project-story > p:first-child {
   font-size: 1.22rem;
   color: var(--text);
 }
 
 .project-story p + p {
   margin-top: 1.3rem;
+}
+
+.project-story__heading {
+  margin: 2.6rem 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.project-story__heading + p {
+  margin-top: 0;
+}
+
+.project-status {
+  margin-top: 2.2rem !important;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold);
+  font-size: 1rem !important;
+  color: var(--text) !important;
 }
 
 .project-side {
@@ -1110,7 +1131,7 @@ img {
   border-top: 1px solid var(--line);
 }
 
-.project-stack__label {
+.project-side__label {
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;

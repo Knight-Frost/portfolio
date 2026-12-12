@@ -21,8 +21,14 @@ export type Project = {
   context: string;
   headline: string;
   story: string[];
+  /** Optional second part of the story, shown under a "Behind the product" heading. */
+  behind?: string[];
+  /** Label over the facts box. Defaults to "Highlights". */
+  factsLabel?: string;
   facts: { figure: string; text: string }[];
   stack: string[];
+  /** Optional closing line, e.g. the product's current status. */
+  status?: string;
 };
 
 export const projects: Project[] = [
@@ -33,18 +39,28 @@ export const projects: Project[] = [
     image: pathfinderImg,
     when: "2023 to present",
     role: "Architect and full-stack developer",
-    context: "Independent product, in development",
-    headline: "Public data on pay, jobs and schooling, gathered into one honest place.",
+    context: "Independent product in development",
+    /*
+     * Pathfinder is proprietary. This entry says WHAT it helps people do and
+     * never HOW it does it: no data sources, no pipeline or service internals,
+     * no product strategy. Keep that line when editing anything about it,
+     * here or in the experience entry below.
+     */
+    headline: "Making career and education decisions easier to navigate.",
     story: [
-      "Pathfinder pulls government data on pay, job growth and schooling together so people can compare career and education options side by side.",
-      "When the single application became hard to change safely, I split it into independently deployable services: a React and TypeScript interface, an API that owns accounts and permissions, and a separate analysis service. Any one of them can be restarted or scaled without touching the others. Every request between them is signed, and the receiving service refuses anything unsigned or altered in transit.",
-      "Ingestion workers read several outside sources that use different formats and classification schemes. Each job carries an idempotent key, so a retried or interrupted run can never apply the same records twice, and validation keeps every value accurate about what it measures.",
-      "Over five structured review rounds on the running system I found and fixed 12 defects across data accuracy, contradictory outputs and error handling. One analysis path was giving confident answers from unusable data. It now reports that there isn't enough evidence instead, and every fix is documented with its cause.",
+      "Pathfinder is a platform designed to help people explore career opportunities and educational pathways through accessible, relevant information. It brings useful context into one place, helping people better understand their options and make more informed decisions about their future.",
     ],
+    behind: [
+      "I have been designing and developing Pathfinder independently since 2023, taking responsibility for its architecture, backend services, data infrastructure and user interface.",
+      "As the project grew, I moved beyond a single application into a system of independently deployable services, with clearly defined responsibilities and secure communication between them.",
+      "A significant part of the engineering work has involved ensuring that information is handled consistently, that services communicate reliably, and that the system responds appropriately when information is incomplete or unreliable.",
+    ],
+    factsLabel: "Engineering highlights",
     facts: [
-      { figure: "3", text: "independently deployable services, with every request between them signed using HMAC-SHA256" },
-      { figure: "12", text: "defects found and fixed over five structured review rounds, each documented with its cause" },
+      { figure: "3", text: "independently deployable services with authenticated communication" },
+      { figure: "12", text: "issues identified and resolved across five structured engineering review rounds" },
     ],
+    status: "Pathfinder remains under active development.",
     stack: ["Java 17", "Spring Boot", "Python", "React", "TypeScript", "Laravel 12", "MySQL", "Redis", "Docker", "Playwright"],
   },
   {
@@ -124,8 +140,8 @@ export const experience: Role[] = [
     title: "Architect and full-stack developer",
     when: "2023 to present",
     summary:
-      "A platform that pulls public government data on pay, job growth and schooling into one place. Built with Java, Spring Boot, Python, React and Laravel.",
-    points: ["Split the platform into independently deployable services", "Signed every service-to-service request", "Fixed 12 defects in data accuracy and error handling"],
+      "A career and education platform that helps people explore their options and make more informed decisions about their future. Built with Java, Spring Boot, Python, React and Laravel.",
+    points: ["Designed a system of independently deployable services", "Secured communication between services", "Resolved 12 issues across five engineering review rounds"],
   },
   {
     id: "camp-burnt-gin",
