@@ -1126,6 +1126,29 @@ img {
   color: var(--text-soft);
 }
 
+/*
+ * Lead highlight (FutureYou): one result carries the panel, the others
+ * support it. A gold rule separates the lead from its supporting facts.
+ */
+.fact--primary {
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(217, 157, 84, 0.4);
+}
+
+.fact--primary .fact__figure {
+  font-size: clamp(3rem, 5vw, 3.6rem);
+}
+
+.fact--primary .fact__text {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.fact--support .fact__figure {
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
 .project-stack {
   padding-top: 1.4rem;
   border-top: 1px solid var(--line);
@@ -1377,6 +1400,11 @@ img {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* When a project leads with a result, show it before the description. */
+  .project-body--lead .project-side {
+    order: -1;
+  }
+
   .skills {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -1418,6 +1446,45 @@ img {
 
   .skills__all dl {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Long category labels wrap on phones; the trailing rule would float loose. */
+  .project-hero .eyebrow::after {
+    display: none;
+  }
+
+  /* Keep the ledger readable at phone width: dates never break, cells tighten. */
+  .ledger {
+    padding: 1.2rem 1rem;
+  }
+
+  .ledger__table {
+    font-size: 0.88rem;
+  }
+
+  .ledger__table th,
+  .ledger__table td {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+
+  .ledger__table td:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  /* Shorter project hero on phones, so the highlights start on the first screen. */
+  .project-hero {
+    padding-top: calc(4.6rem + 1.5rem);
+    padding-bottom: 2.25rem;
+  }
+
+  .back-link {
+    margin-bottom: 1.4rem;
+  }
+
+  .project-meta {
+    gap: 0.8rem 2rem;
+    margin-top: 1.6rem;
   }
 
   .tile {

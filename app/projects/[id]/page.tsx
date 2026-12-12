@@ -32,6 +32,7 @@ export default async function ProjectPage({ params }: Params) {
   const p = projects[index];
   if (!p) notFound();
   const next = projects[(index + 1) % projects.length]!;
+  const hasLead = p.facts.some((f) => f.primary);
 
   return (
     <main id="content">
@@ -56,7 +57,7 @@ export default async function ProjectPage({ params }: Params) {
               <dd>{p.context}</dd>
             </div>
             <div>
-              <dt>When</dt>
+              <dt>Period</dt>
               <dd>{p.when}</dd>
             </div>
           </dl>
@@ -64,7 +65,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       <section className="section">
-        <div className="container project-body">
+        <div className={`container project-body${hasLead ? " project-body--lead" : ""}`}>
           <div className="project-story">
             {p.story.map((para) => (
               <p key={para.slice(0, 32)}>{para}</p>
@@ -82,7 +83,7 @@ export default async function ProjectPage({ params }: Params) {
           <aside className="project-side" aria-label={`${p.name} at a glance`}>
             <p className="project-side__label">{p.factsLabel ?? "Highlights"}</p>
             {p.facts.map((f) => (
-              <p key={f.figure} className="fact">
+              <p key={f.figure} className={`fact${hasLead ? (f.primary ? " fact--primary" : " fact--support") : ""}`}>
                 <span className="fact__figure">{f.figure}</span>
                 <span className="fact__text">{f.text}</span>
               </p>
@@ -99,18 +100,15 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
-      {p.id === "wyncrest" && (
+      {p.demo && (
         <section className="section">
           <div className="container split">
             <div>
-              <p className="eyebrow">Try it</p>
-              <h2 className="h2">The ledger rule</h2>
-              <p className="muted">
-                Lines are only ever added. A correction is a new reversing line, a second rent charge for the same month
-                is refused, and the balance is never stored. It is summed from the lines every time.
-              </p>
+              <p className="eyebrow">{p.demo.label}</p>
+              <h2 className="h2">{p.demo.title}</h2>
+              <p className="muted">{p.demo.description}</p>
             </div>
-            <Ledger />
+            {p.demo.kind === "ledger" && <Ledger />}
           </div>
         </section>
       )}

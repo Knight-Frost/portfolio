@@ -25,10 +25,17 @@ export type Project = {
   behind?: string[];
   /** Label over the facts box. Defaults to "Highlights". */
   factsLabel?: string;
-  facts: { figure: string; text: string }[];
+  /**
+   * The highlights panel. Mark one fact `primary` to make it the lead
+   * highlight: it is set larger, the others support it, and on small screens
+   * the panel moves above the description so the result is seen first.
+   */
+  facts: { figure: string; text: string; primary?: boolean }[];
   stack: string[];
   /** Optional closing line, e.g. the product's current status. */
   status?: string;
+  /** Optional interactive section shown after the description. */
+  demo?: { kind: "ledger"; label: string; title: string; description: string };
 };
 
 export const projects: Project[] = [
@@ -57,8 +64,8 @@ export const projects: Project[] = [
     ],
     factsLabel: "Engineering highlights",
     facts: [
-      { figure: "3", text: "independently deployable services with authenticated communication" },
-      { figure: "12", text: "issues identified and resolved across five structured engineering review rounds" },
+      { figure: "3", text: "Independently deployable services with authenticated communication." },
+      { figure: "12", text: "Issues identified and resolved across five structured engineering review rounds." },
     ],
     status: "Pathfinder remains under active development.",
     stack: ["Java 17", "Spring Boot", "Python", "React", "TypeScript", "Laravel 12", "MySQL", "Redis", "Docker", "Playwright"],
@@ -73,15 +80,26 @@ export const projects: Project[] = [
     context: "Early-stage venture",
     headline: "A rental platform where every dollar can be traced back to its source.",
     story: [
-      "Landlords list properties, tenants apply and sign contracts, and rent payments are tracked and reconciled. I owned the product and the architecture end to end: listings, applications, contracts, rent, payments, maintenance and messaging, across separate tenant, landlord and administrator experiences.",
-      "The financial core treats every charge, payment, credit, adjustment and refund as a permanent entry that is never edited. That means any disputed balance can be rebuilt from its source records. Duplicate charges are refused, and database transactions guard every write.",
-      "Permissions are enforced on the server across 10 administrative capabilities, with safeguards against locking yourself out and an audit record of every change. Containerized environments mean every setup runs an identical stack.",
+      "Wyncrest is a rental management platform designed to bring the essential parts of property operations into one place. Landlords can list properties, tenants can apply and sign rental agreements, and rental payments can be recorded and reconciled alongside the day-to-day management of properties.",
+      "I owned the product and its architecture end to end, developing the systems that support property listings, applications, contracts, payments, maintenance and communication between tenants, landlords and administrators.",
+      "A central part of the engineering work was financial accountability. Every charge, payment, credit, adjustment and refund is recorded as a permanent entry rather than silently overwritten. This makes it possible to reconstruct a balance from its underlying records and maintain a consistent financial history.",
+      "I also implemented server-enforced permissions across 10 administrative capabilities, audit records for changes and safeguards against duplicate financial transactions.",
     ],
     facts: [
-      { figure: "1,080", text: "automated unit and integration tests, run against a real database and queue rather than mocks" },
-      { figure: "10", text: "administrative capabilities enforced server-side, every change audited" },
+      {
+        figure: "1,080",
+        text: "Automated unit and integration tests, running against a real database and message queue rather than relying on mocks.",
+      },
+      { figure: "10", text: "Administrative capabilities with server-side permission enforcement and audited changes." },
     ],
     stack: ["React", "TypeScript", "Laravel 12", "MySQL", "Redis", "Docker", "GitHub Actions"],
+    demo: {
+      kind: "ledger",
+      label: "Try it",
+      title: "The ledger rule",
+      description:
+        "Financial records should never silently change. When a correction is needed, a new entry records it. The balance is calculated from the complete history, keeping every transaction traceable.",
+    },
   },
   {
     id: "camp-burnt-gin",
@@ -91,36 +109,44 @@ export const projects: Project[] = [
     when: "2025 to 2026",
     role: "Systems lead engineer, client engagement",
     context: "Winthrop University senior capstone",
-    headline: "A camp's paper process, turned into software the client now runs themselves.",
+    headline: "A camp's paper-based process, transformed into software the client can manage themselves.",
     story: [
-      "The camp's application process had never been written down. I led our development team for the client, ran requirements sessions with the camp director, and turned a process that lived in people's heads into a specification the team built against.",
-      "I delivered the React front end and the REST APIs over a MySQL database. Staff, administrators and medical reviewers each have their own review area, each role can only reach the records it is permitted to see, and sensitive data is encrypted.",
-      "We released to production on Linux and AWS EC2 after 231 automated tests passed. I then supported the live system, reproducing reported issues and reading logs to trace each one through interface, application and database before verifying the fix. We handed it over with an operating handbook and staff training so the client could maintain it independently.",
+      "Camp Burnt Gin needed a better way to manage its application and administrative processes. Much of the existing workflow had never been formally documented, relying instead on knowledge held by the people running the camp.",
+      "I led the development team, conducted requirements sessions with the camp director, and translated those existing processes into a specification that the team could build against.",
+      "I delivered the React application and REST APIs backed by MySQL. The system supports more than 250 applications annually, with separate working areas for staff, administrators and medical reviewers.",
+      "Each user role has defined access to the records it is permitted to view. Sensitive information is encrypted, and the application supports both English and Spanish.",
+      "Following development, I oversaw production deployment on Linux and AWS EC2. The system passed 231 automated tests before release.",
+      "I also supported the live application, investigated reported issues, reviewed logs across the application and database, and prepared operating documentation and staff training to help the client manage the system independently.",
     ],
     facts: [
-      { figure: "250+", text: "applications a year, across four user roles, in English and Spanish" },
-      { figure: "231", text: "automated tests passed before release to production" },
+      { figure: "250+", text: "Applications handled annually across four user roles, in English and Spanish." },
+      { figure: "231", text: "Automated tests passed before production release." },
     ],
     stack: ["React", "TypeScript", "Laravel 12", "PHP 8.3", "MySQL", "AWS EC2", "Linux"],
   },
   {
     id: "futureyou",
     name: "FutureYou",
-    kind: "Personal Finance Tool",
+    kind: "Personal Finance & Decision-Support System",
     image: futureImg,
     when: "2026",
-    role: "Builder and presenter",
-    context: "LetsBuild 26.3 FinTech Hackathon",
-    headline: "Change one money decision and see where it leads.",
+    role: "Solo builder and presenter",
+    /* Spelled as supplied by Elton; the CV writes it "LetsBuild 26.3". */
+    context: "Let'sBuild 26.3 FinTech Hackathon",
+    headline: "Understand how today's financial decisions can shape tomorrow.",
     story: [
-      "You enter your finances, change one decision, and see how it affects you later. We built and presented it in 24 hours.",
-      "All of the arithmetic lives in a deterministic layer. The language model is only used to explain the results, so it can describe a figure but never alter one. That guardrail is enforced by the architecture, not by prompt instructions.",
+      "FutureYou is a financial decision-support system developed during the Let'sBuild 26.3 FinTech Hackathon. Its purpose was to help people make better-informed financial decisions by allowing them to explore how changes in their financial circumstances could affect future outcomes.",
+      "Users can enter their financial information, adjust a decision and see how that change influences their projected position over time.",
+      "The system was designed with a clear separation between financial calculations and AI-generated explanations.",
+      "Financial calculations are handled by a deterministic layer, ensuring that numerical results are governed by defined logic rather than generated by a language model. AI is used to explain those results in accessible language, without having authority to alter the underlying figures.",
+      "I independently developed and presented the project within 24 hours, finishing fourth among 18 competing entries.",
     ],
     facts: [
-      { figure: "4th", text: "of 18 entries" },
-      { figure: "24h", text: "from idea to presented product" },
+      { figure: "4th Place", text: "Among 18 competing entries.", primary: true },
+      { figure: "24 Hours", text: "From initial idea to presented product." },
+      { figure: "Solo Development", text: "Independently built and presented without a team." },
     ],
-    stack: ["React", "Vite", "Laravel", "PHP", "LLM API integration"],
+    stack: ["React", "Vite", "Laravel", "PHP", "LLM API Integration"],
   },
 ];
 
