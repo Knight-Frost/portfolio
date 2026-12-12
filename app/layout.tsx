@@ -1,37 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Caveat, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
 /**
- * Three families, three jobs, and no serif anywhere:
- *   Bricolage Grotesque -- display. Name, project titles, beat statements.
- *   Manrope             -- body copy.
- *   IBM Plex Mono       -- dates, stacks, table headers, system labels only.
- *
- * next/font self-hosts these and inlines the @font-face rules, so there is no
- * render-blocking request to fonts.googleapis.com on a page whose first frame
- * is the point.
+ * Three faces, each with one job:
+ *   Schibsted Grotesk: headings and the name. Sturdy, a little newsy.
+ *   Newsreader:        everything you read at length. A serif made for screens.
+ *   Caveat:            the handwritten margin notes, and nothing else.
  */
-const display = Bricolage_Grotesque({
+const display = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "700", "800"],
   display: "swap",
   variable: "--font-display",
 });
 
-const body = Manrope({
+const body = Newsreader({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-body",
 });
 
-const mono = IBM_Plex_Mono({
+const hand = Caveat({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["500", "600"],
   display: "swap",
-  variable: "--font-mono",
+  variable: "--font-hand",
 });
 
 export const metadata: Metadata = {
@@ -46,27 +42,20 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
   robots: { index: true, follow: true },
   authors: [{ name: site.name }],
   creator: site.name,
 };
 
 export const viewport: Viewport = {
-  // Dark only. The scenes are lit for a black ground and there is no light
-  // variant of the artwork, so offering one would be a promise the design
-  // cannot keep.
   colorScheme: "dark",
-  themeColor: "#08090b",
+  themeColor: "#1d3a2e",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable}`}>
       <body>
         <a className="skip-link" href="#content">
           Skip to content
