@@ -1,11 +1,9 @@
 # Elton Sakyi, portfolio
 
-A single page laid out like a desk: the page is green felt, and the work sits on it as sheets of
-paper. Anything on the green is Elton talking about how he works; anything on paper is the work.
-
-The hero holds a small working ledger, a model of Wyncrest's financial core. Lines are only ever
-appended, a correction is a new reversing line, a second rent charge for the same month is
-refused, and the balance is never stored, only summed from the lines on each render.
+A dark, night-office portfolio built from the "Premium Developer Portfolio UI Moodboard": navy,
+gold and cream, a serif display face, photographic hero, toolkit tiles, an experience timeline
+and project cards. Each project card opens its own page with the full story from the CV; the
+Wyncrest page carries a working model of its append-only ledger.
 
 Live: https://elton-sakyi-portfolio.vercel.app
 
@@ -15,19 +13,23 @@ Live: https://elton-sakyi-portfolio.vercel.app
 | --- | --- |
 | Framework | Next.js 15 (App Router), React 19, fully static |
 | Language | TypeScript, `strict` + `noUncheckedIndexedAccess` |
-| Styling | Hand-written CSS in `app/globals.css` |
-| Fonts | `next/font`: Schibsted Grotesk (headings), Newsreader (reading), Caveat (margin notes only) |
+| Styling | Hand-written CSS in `app/globals.css`, dark and light themes from one token set |
+| Fonts | `next/font`: Newsreader (headings), Inter (body) |
 | Hosting | Vercel |
 
-The only client component is `components/ledger.tsx`. Everything else ships as static HTML.
+Client components are kept to three: the header (scroll-spy and theme toggle), the
+"View all skills" disclosure, and the ledger demo. Everything else ships as static HTML.
 
 ## Where things live
 
 ```
-app/            layout, the page, styles, and metadata routes (icon, OG image, sitemap)
-components/     ledger.tsx (the hero model), marks.tsx (hand-drawn SVG pen marks)
-content/        site.ts (links, margin notes), work.ts (the four projects, worded from the CV)
-public/         Elton_Sakyi_CV.pdf (the Master CV; also reached via the old /Elton_Sakyi_Resume.pdf redirect)
+app/                  layout (header, footer), home page, styles, metadata routes
+app/projects/[id]/    one statically generated page per project
+components/           site-header, skills-more, ledger, icons
+content/              site.ts (links, toolkit, full skills list), work.ts (projects, experience)
+public/media/         photos cropped from the moodboard
+public/icons/         devicon logos (MIT), AWS and MySQL recoloured for navy tiles
+public/               Elton_Sakyi_CV.pdf (the Master CV; /Elton_Sakyi_Resume.pdf redirects to it)
 ```
 
 ## Building without putting node_modules in iCloud
@@ -47,3 +49,5 @@ Vercel builds on its own servers, so deploying needs no local install.
 - Every claim comes from the CV. If the CV changes, `content/work.ts` changes with it.
 - No em dashes anywhere in the copy.
 - No phone number on the site.
+- The photos are crops of the moodboard and only about 800px wide at the source; replacing them
+  with full-resolution originals in `public/media/` (same file names) will sharpen them.

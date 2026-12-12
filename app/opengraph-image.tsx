@@ -1,74 +1,35 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { site } from "@/content/site";
 
 /**
- * 1200x630 social card: the headline on the green desk with a sheet of paper
- * peeking in from the right, so the link preview looks like the site it opens.
- * System fonts only, so the build makes no network font request.
+ * 1200x630 social card: the hero, as a link preview. The building photo is
+ * read from disk at build time and inlined, so there is no network fetch.
  */
 
 export const alt = `${site.name}, software engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const photo = await readFile(join(process.cwd(), "public/media/hero-building.jpg"));
+  const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
+
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          position: "relative",
-          background: "#1d3a2e",
-          color: "#f1eadb",
-          fontFamily: '-apple-system, "Helvetica Neue", Arial, sans-serif',
-          padding: "72px 80px",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            right: -60,
-            top: 120,
-            width: 380,
-            height: 460,
-            background: "#f8f3e8",
-            transform: "rotate(6deg)",
-            boxShadow: "0 30px 60px rgba(0,0,0,0.45)",
-            display: "flex",
-            flexDirection: "column",
-            padding: "48px 40px",
-            gap: 18,
-          }}
-        >
-          {[1, 2, 3, 4, 5].map((n) => (
-            <div key={n} style={{ display: "flex", height: 2, background: "rgba(35,36,31,0.18)", width: n === 5 ? 160 : 300 }} />
-          ))}
-          <div style={{ display: "flex", marginTop: 20, height: 2, width: 300, background: "#23241f" }} />
-          <div style={{ display: "flex", marginTop: -14, height: 2, width: 300, background: "#23241f" }} />
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            right: 140,
-            top: 100,
-            width: 130,
-            height: 34,
-            background: "rgba(242,169,58,0.7)",
-            transform: "rotate(-4deg)",
-          }}
-        />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 760 }}>
-          <div style={{ fontSize: 30, fontWeight: 800 }}>{site.name}</div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 68, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.04 }}>
-              I build the parts of software that have to be right the first time.
-            </div>
-            <div style={{ display: "flex", marginTop: 14, height: 6, width: 300, background: "#f2a93a", borderRadius: 4 }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#0d1727", color: "#efe7dc", fontFamily: "Georgia, serif" }}>
+        <img src={src} alt="" width={760} height={630} style={{ position: "absolute", right: 0, top: 0, width: 760, height: 630, objectFit: "cover" }} />
+        <div style={{ position: "absolute", inset: 0, display: "flex", background: "linear-gradient(90deg, #0d1727 38%, rgba(13,23,39,0.55) 62%, rgba(13,23,39,0) 100%)" }} />
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 80px", width: 760 }}>
+          <div style={{ display: "flex", fontFamily: "Helvetica, Arial, sans-serif", fontSize: 20, letterSpacing: 6, color: "#d99d54" }}>SOFTWARE ENGINEER</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 70, lineHeight: 1.05, marginTop: 24 }}>
+            <span>I build scalable software</span>
+            <span style={{ display: "flex" }}>
+              that solves&nbsp;<span style={{ color: "#d99d54", fontStyle: "italic" }}>real problems.</span>
+            </span>
           </div>
-          <div style={{ fontSize: 26, color: "rgba(241,234,219,0.75)" }}>Backend engineer, Atlanta</div>
+          <div style={{ display: "flex", marginTop: 34, fontFamily: "Helvetica, Arial, sans-serif", fontSize: 28, color: "rgba(239,231,220,0.8)" }}>{site.name}</div>
         </div>
       </div>
     ),

@@ -79,12 +79,11 @@ export function Ledger() {
 
   return (
     <figure className="ledger" aria-labelledby="ledger-title">
-      <div className="ledger__tape" aria-hidden="true" />
       <figcaption>
         <p id="ledger-title" className="ledger__title">
           Unit 4B, tenant ledger
         </p>
-        <p className="ledger__small">A working model of how Wyncrest keeps money honest.</p>
+        <p className="ledger__small">A simplified model of the rule, not production code.</p>
       </figcaption>
 
       <table className="ledger__table">
