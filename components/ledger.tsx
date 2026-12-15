@@ -36,7 +36,7 @@ const money = (cents: number) =>
 
 export function Ledger() {
   const [lines, setLines] = useState<Line[]>(START);
-  const [said, setSaid] = useState("Try one of the buttons below.");
+  const [said, setSaid] = useState("Choose an action below. Each one either adds an entry or is refused.");
   const [fresh, setFresh] = useState<number | null>(null);
 
   // The whole point: derived on every render, never kept in state.
@@ -52,38 +52,40 @@ export function Ledger() {
 
   function waiveFee() {
     if (reversed.has(LATE_FEE_LINE)) {
-      setSaid(`The late fee was already reversed. Reversing it twice would credit money nobody paid.`);
+      setSaid("The late fee has already been reversed. A second reversal would credit money that was never owed, so nothing was added.");
       return;
     }
     append(
-      { date: "Apr 9", what: `Reverses line ${LATE_FEE_LINE}`, cents: -7500, reverses: LATE_FEE_LINE },
-      `Line ${LATE_FEE_LINE} is still there. A reversal went underneath it, so the history shows the fee and its waiver.`,
+      { date: "Apr 9", what: `Late fee waived, reverses line ${LATE_FEE_LINE}`, cents: -7500, reverses: LATE_FEE_LINE },
+      `A reversal has been recorded. The original fee remains on line ${LATE_FEE_LINE}, so the history shows both the charge and its waiver.`,
     );
   }
 
   function chargeAgain() {
     const existing = lines.find((l) => l.period === "2026-04");
     setFresh(null);
-    setSaid(`Refused. April rent is already on line ${existing?.no ?? 3}. Nothing was added.`);
+    setSaid(
+      `April rent has already been recorded on line ${existing?.no ?? 3}. The duplicate charge was prevented, and the balance remains unchanged.`,
+    );
   }
 
   function pay() {
-    append({ date: "Apr 12", what: "Payment, bank transfer", cents: -60000 }, "Payment recorded as a new line. The balance is just the sum.");
+    append({ date: "Apr 12", what: "Payment, bank transfer", cents: -60000 }, "The payment has been recorded as a new transaction, and the outstanding balance has been recalculated from every entry.");
   }
 
   function reset() {
     setLines(START);
     setFresh(null);
-    setSaid("Back to the start.");
+    setSaid("The ledger has been reset to its original four entries.");
   }
 
   return (
     <figure className="ledger" aria-labelledby="ledger-title">
       <figcaption>
         <p id="ledger-title" className="ledger__title">
-          Unit 4B, tenant ledger
+          The Ledger of Unit 4B
         </p>
-        <p className="ledger__small">A simplified model of the rule, not production code.</p>
+        <p className="ledger__small">An illustrative model of Wyncrest’s accounting principle, not production code.</p>
       </figcaption>
 
       <table className="ledger__table">
@@ -93,7 +95,7 @@ export function Ledger() {
               <span className="visually-hidden">Line</span>
             </th>
             <th scope="col">Date</th>
-            <th scope="col">Entry</th>
+            <th scope="col">Transaction</th>
             <th scope="col" className="num">
               Amount
             </th>
@@ -115,7 +117,7 @@ export function Ledger() {
         <tfoot>
           <tr>
             <th scope="row" colSpan={3}>
-              Balance owed, the sum of every line
+              Outstanding Balance
             </th>
             <td className="num ledger__balance">{money(balance)}</td>
           </tr>
@@ -131,13 +133,13 @@ export function Ledger() {
           Waive the late fee
         </button>
         <button type="button" onClick={chargeAgain}>
-          Charge April rent again
+          Repeat April charge
         </button>
         <button type="button" onClick={pay}>
           Record a $600 payment
         </button>
         <button type="button" className="ledger__reset" onClick={reset}>
-          Start over
+          Reset ledger
         </button>
       </div>
     </figure>

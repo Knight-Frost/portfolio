@@ -1,9 +1,9 @@
 export const site = {
   name: "Elton Sakyi",
   url: "https://elton-sakyi-portfolio.vercel.app",
-  title: "Elton Sakyi, software engineer",
+  title: "Elton Sakyi, full-stack software engineer",
   description:
-    "Backend-focused software engineer with 3+ years building production systems: a rental and payments platform, a records system delivered to an outside client, and a career and education platform in active development.",
+    "Full-stack software engineer with an interest in what happens beneath the interface. Selected work: a rental platform whose ledger keeps every balance traceable, a records system delivered to an external client, and a career and education platform in development.",
   email: "eltonsakyi@proton.me",
   mailto: "mailto:eltonsakyi@proton.me?subject=Hello%20Elton",
   linkedin: "https://www.linkedin.com/in/elton-sakyi/",
@@ -26,7 +26,7 @@ export const toolkit: { name: string; icon: string }[] = [
   { name: "PostgreSQL", icon: "/icons/postgresql.svg" },
 ];
 
-/** Everything else from the CV's skills section, shown when "View all skills" is opened. */
+/** Everything else from the CV's skills section, shown when "View technical skills" is opened. */
 export const allSkills: { area: string; items: string }[] = [
   { area: "Languages", items: "Java 17, Python, TypeScript, JavaScript (ES6+), C#, PHP 8.3, SQL, Bash, HTML5, CSS3" },
   {
@@ -47,6 +47,6 @@ export const allSkills: { area: string; items: string }[] = [
   {
     area: "Security and AI tooling",
     items:
-      "Server-side role and capability access control, IDOR prevention, MFA, rate limiting, encryption of sensitive data, audit logging, Claude Code as a daily agent harness with every change reviewed and tested",
+      "Server-side role and capability access control, IDOR prevention, MFA, rate limiting, encryption of sensitive data, audit logging, Claude Code as a daily development tool, with every generated change reviewed and tested before merge",
   },
 ];

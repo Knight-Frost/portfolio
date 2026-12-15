@@ -27,19 +27,21 @@ export default function Home() {
           <Image src={heroImg} alt="" fill priority sizes="(max-width: 900px) 100vw, 62vw" className="hero__img" />
         </div>
         <div className="container hero__inner">
-          <p className="eyebrow">Software engineer</p>
+          <p className="eyebrow">Full-stack software engineer</p>
           <h1 className="hero__title">
-            I build scalable software that solves <em>real problems.</em>
+            Good software begins with good judgment. <br />
+            <em>The rest is engineering.</em>
           </h1>
           <p className="hero__lede">
-            Backend-focused engineer with 3+ years of experience building robust, reliable systems and data platforms.
+            I build software with a particular interest in what happens beneath the interface, where architecture,
+            information and the decisions behind them determine how a system behaves.
           </p>
           <div className="hero__ctas">
             <a className="btn btn--gold" href="#projects">
-              View my work <ArrowRight className="btn__icon" />
+              Explore my work <ArrowRight className="btn__icon" />
             </a>
             <a className="btn btn--outline" href="#about">
-              Learn more <ArrowDown className="btn__icon" />
+              About me <ArrowDown className="btn__icon" />
             </a>
           </div>
         </div>
@@ -55,10 +57,23 @@ export default function Home() {
             <p className="eyebrow">About me</p>
             <h2 className="h2">{site.name}</h2>
             <p className="lede">
-              I&rsquo;m a software engineer with 3+ years of experience building and shipping production applications.
-              I work backend-first in Java, Spring Boot, Python and Laravel, with React and TypeScript on top, deployed
-              on AWS behind automated tests that gate every change. I like the parts that have to be right the first
-              time: a balance that must add up from its records, a permission that must hold on the server.
+              I studied computer science at Winthrop University, with a minor in chemistry. Both disciplines shaped
+              the way I approach problems: with curiosity, with precision, and with an appreciation for the reasoning
+              behind an answer.
+            </p>
+            <p className="lede">
+              Most of my work happens in the layers a user never sees: the check that decides who may read a
+              sensitive record, or the ledger that has to account for every dollar of a balance. Decisions
+              made there determine whether an application can be trusted to do what is expected of it.
+            </p>
+            <p className="lede">
+              I have built products independently and delivered software to an outside client, with responsibilities
+              ranging from backend systems and the interfaces built on them to testing, deployment and the practical
+              demands of delivering working software.
+            </p>
+            <p className="lede">
+              What continues to interest me is the process of understanding something complicated well enough to make
+              it useful to someone else.
             </p>
             <ul className="contact-row">
               <li>
@@ -86,8 +101,11 @@ export default function Home() {
         <div className="container skills">
           <div className="skills__intro">
             <p className="eyebrow">Technical skills</p>
-            <h2 className="h2">My Toolkit</h2>
-            <p className="muted">The tools I build, test, deploy and scale production applications with.</p>
+            <h2 className="h2">The Tools of My Trade</h2>
+            <p className="muted">
+              The languages, frameworks and infrastructure I work with across the stages of software development, from
+              the first architectural decisions to deployment and maintenance.
+            </p>
           </div>
           <ul className="skills__grid">
             {toolkit.map((t) => (
@@ -107,7 +125,11 @@ export default function Home() {
         <div className="container split">
           <div>
             <p className="eyebrow">Experience</p>
-            <h2 className="h2">Where I&rsquo;ve Worked</h2>
+            <h2 className="h2">Engineering in Practice</h2>
+            <p className="muted">
+              Different projects have placed different responsibilities in my hands, from the independent development
+              of a product to the delivery of software for an external organization.
+            </p>
           </div>
           <ol className="timeline">
             {experience.map((r) => {
@@ -141,8 +163,11 @@ export default function Home() {
         <div className="container split">
           <div>
             <p className="eyebrow">Projects</p>
-            <h2 className="h2">Featured Work</h2>
-            <p className="muted">Real systems, built for real users, with the details of how each one holds up.</p>
+            <h2 className="h2">Selected Work</h2>
+            <p className="muted">
+              Four projects, each addressing a different problem and presenting a different set of engineering
+              challenges. Together, they offer a closer look at the way I work.
+            </p>
             <a className="btn btn--outline-gold" href={site.github}>
               More on GitHub <ArrowRight className="btn__icon" />
             </a>
@@ -157,8 +182,9 @@ export default function Home() {
                   <div className="card__body">
                     <h3>{p.name}</h3>
                     <p className="card__kind">{p.kind}</p>
+                    <p className="card__line">{p.tagline}</p>
                     <span className="card__cta">
-                      View project <ArrowRight className="btn__icon" />
+                      Explore project <ArrowRight className="btn__icon" />
                     </span>
                   </div>
                 </Link>
@@ -176,11 +202,15 @@ export default function Home() {
               <path d="M0 160 L0 120 L140 70 L230 105 L360 30 L470 95 L560 60 L700 118 L820 48 L930 100 L1040 66 L1200 112 L1200 160 Z" />
             </svg>
             <div>
-              <h2 className="cta__title">Let&rsquo;s Build Something Great Together</h2>
-              <p className="muted">I&rsquo;m open to backend and platform roles, and always happy to talk about interesting systems.</p>
+              <h2 className="cta__title">Good work begins with a conversation.</h2>
+              <p className="muted">
+                I am open to opportunities in software engineering, particularly full-stack and backend
+                development. If you have an interesting problem to solve or work you would like to discuss, I would be
+                glad to hear from you.
+              </p>
             </div>
             <a className="btn btn--gold" href={site.mailto}>
-              <Mail className="btn__icon" /> Contact me <ArrowRight className="btn__icon" />
+              <Mail className="btn__icon" /> Get in touch <ArrowRight className="btn__icon" />
             </a>
           </div>
         </div>

@@ -11,6 +11,8 @@ type Params = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
 
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));
 }
@@ -21,7 +23,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.name,
-    description: p.headline,
+    description: p.description,
+    openGraph: { title: `${p.name} | ${site.name}`, description: p.description },
     alternates: { canonical: `/projects/${p.id}` },
   };
 }
@@ -42,7 +45,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
         <div className="container project-hero__inner">
           <Link href="/#projects" className="back-link">
-            <ArrowLeft className="btn__icon" /> All projects
+            <ArrowLeft className="btn__icon" /> Back to projects
           </Link>
           <p className="eyebrow">{p.kind}</p>
           <h1 className="project-hero__title">{p.name}</h1>
@@ -67,17 +70,19 @@ export default async function ProjectPage({ params }: Params) {
       <section className="section">
         <div className={`container project-body${hasLead ? " project-body--lead" : ""}`}>
           <div className="project-story">
-            {p.story.map((para) => (
+            {p.intro.map((para) => (
               <p key={para.slice(0, 32)}>{para}</p>
             ))}
-            {p.behind && (
-              <>
-                <h2 className="project-story__heading">Behind the product</h2>
-                {p.behind.map((para) => (
+            {p.sections.map((sec) => (
+              <section key={sec.heading} aria-labelledby={`${p.id}-${slug(sec.heading)}`}>
+                <h2 id={`${p.id}-${slug(sec.heading)}`} className="project-story__heading">
+                  {sec.heading}
+                </h2>
+                {sec.body.map((para) => (
                   <p key={para.slice(0, 32)}>{para}</p>
                 ))}
-              </>
-            )}
+              </section>
+            ))}
             {p.status && <p className="project-status">{p.status}</p>}
           </div>
           <aside className="project-side" aria-label={`${p.name} at a glance`}>
@@ -106,7 +111,11 @@ export default async function ProjectPage({ params }: Params) {
             <div>
               <p className="eyebrow">{p.demo.label}</p>
               <h2 className="h2">{p.demo.title}</h2>
-              <p className="muted">{p.demo.description}</p>
+              {p.demo.description.map((para) => (
+                <p key={para.slice(0, 32)} className="muted">
+                  {para}
+                </p>
+              ))}
             </div>
             {p.demo.kind === "ledger" && <Ledger />}
           </div>
@@ -123,7 +132,8 @@ export default async function ProjectPage({ params }: Params) {
             <span className="muted">{next.kind}</span>
           </Link>
           <p className="project-contact">
-            Want to talk about {p.name}? <a href={site.mailto}>{site.email}</a>
+            For questions about this project or the engineering behind it, feel free to get in touch:{" "}
+            <a href={site.mailto}>{site.email}</a>
           </p>
         </div>
       </section>

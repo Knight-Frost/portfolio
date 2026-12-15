@@ -821,6 +821,14 @@ img {
   color: var(--text-soft);
 }
 
+/* What the project is for, under its category. */
+.card__line {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .card__cta {
   display: inline-flex;
   align-items: center;

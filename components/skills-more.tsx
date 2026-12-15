@@ -5,7 +5,7 @@ import { allSkills } from "@/content/site";
 import { ArrowRight } from "./icons";
 
 /**
- * "View all skills" opens the full list from the CV under the tile grid.
+ * "View technical skills" opens the full list from the CV under the tile grid.
  *
  * Returns a fragment on purpose: the button and the panel become separate
  * items of the skills section's grid, so CSS can put the button under the
@@ -26,7 +26,7 @@ export function SkillsMore() {
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? "Hide full list" : "View all skills"}
+        {open ? "Hide technical skills" : "View technical skills"}
         <ArrowRight className={`btn__icon${open ? " is-turned" : ""}`} />
       </button>
 
