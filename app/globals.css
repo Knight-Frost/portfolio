@@ -417,7 +417,9 @@ img {
 }
 
 .hero__title {
-  max-width: 14.5ch;
+  /* Wide enough for "Good software begins / with good judgment." on two lines. */
+  max-width: 21ch;
+  text-wrap: balance;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.7rem, 5.4vw, 4.5rem);
@@ -433,7 +435,7 @@ img {
 
 .hero__lede {
   margin-top: 1.6rem;
-  max-width: 42ch;
+  max-width: 50ch;
   font-size: 1.12rem;
   color: rgba(239, 231, 220, 0.78);
 }
@@ -1457,8 +1459,14 @@ img {
   }
 
   /* Long category labels wrap on phones; the trailing rule would float loose. */
-  .project-hero .eyebrow::after {
+  .project-hero .eyebrow::after,
+  .hero .eyebrow::after {
     display: none;
+  }
+
+  /* Keeps "Full-stack software engineer" on one line at phone width. */
+  .hero .eyebrow {
+    letter-spacing: 0.2em;
   }
 
   /* Keep the ledger readable at phone width: dates never break, cells tighten. */
