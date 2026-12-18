@@ -3,7 +3,7 @@ export const site = {
   url: "https://elton-sakyi-portfolio.vercel.app",
   title: "Elton Sakyi, full-stack software engineer",
   description:
-    "Full-stack software engineer with an interest in what happens beneath the interface. Selected work: a rental platform whose ledger keeps every balance traceable, a records system delivered to an external client, and a career and education platform in development.",
+    "Full-stack software engineer with an interest in what happens beneath the interface. Selected work: a rental platform whose ledger keeps every balance traceable, a records system delivered to a state public health camp, and a career and education platform in development.",
   email: "eltonsakyi@proton.me",
   mailto: "mailto:eltonsakyi@proton.me?subject=Hello%20Elton",
   linkedin: "https://www.linkedin.com/in/elton-sakyi/",
@@ -28,25 +28,29 @@ export const toolkit: { name: string; icon: string }[] = [
 
 /** Everything else from the CV's skills section, shown when "View technical skills" is opened. */
 export const allSkills: { area: string; items: string }[] = [
-  { area: "Languages", items: "Java 17, Python, TypeScript, JavaScript (ES6+), C#, PHP 8.3, SQL, Bash, HTML5, CSS3" },
+  { area: "Languages", items: "TypeScript, JavaScript (ES6+), PHP 8.3, Java 17, Python, SQL, C#, Bash, HTML5, CSS3" },
   {
-    area: "Backend and architecture",
+    area: "Front end",
     items:
-      "Spring Boot, Laravel 12, Node.js, Express, REST API design and versioned contracts, independently deployable services, HMAC-SHA256 service-to-service authentication, queued jobs with idempotent retries, data ingestion pipelines",
+      "React (components, hooks, state, forms, routing), TypeScript, Vite, Tailwind CSS, responsive layouts, reusable component libraries, multi-step and multi-role interfaces",
   },
-  { area: "Frontend", items: "React, TypeScript, Vite, Tailwind CSS, multi-step and multi-role interfaces, reusable component libraries" },
+  {
+    area: "Back end and architecture",
+    items:
+      "Laravel 12, Spring Boot, Node.js, Express, REST API design and versioned contracts, independently deployable services, HMAC-SHA256 service-to-service authentication, queued jobs with idempotent retries, multi-source data ingestion pipelines",
+  },
   {
     area: "Databases",
     items: "MySQL, PostgreSQL, SQLite, MongoDB, Redis, schema design, indexing, transactions, migrations, append-only records and reconciliation",
   },
   {
-    area: "Cloud, DevOps and testing",
+    area: "Cloud, DevOps and security",
     items:
-      "AWS EC2, RDS, S3, Lambda, CloudWatch, IAM, Docker, Linux, Nginx, PHP-FPM, PM2, Vercel, GitHub Actions CI/CD with merge gating, PHPUnit, Playwright, RHCSA (EX200) in progress",
+      "AWS EC2, RDS, S3, Lambda, CloudWatch, IAM, Docker, Linux, Nginx, PM2, Vercel, GitHub Actions CI/CD with merge gating, PHPUnit, Playwright, server-side role-based access control, MFA, encryption of sensitive data, audit and PHI access logging, rate limiting, RHCSA (EX200) in progress",
   },
   {
-    area: "Security and AI tooling",
+    area: "Working with people",
     items:
-      "Server-side role and capability access control, IDOR prevention, MFA, rate limiting, encryption of sensitive data, audit logging, Claude Code as a daily development tool, with every generated change reviewed and tested before merge",
+      "Requirements discovery with non-technical clients, written specifications from undocumented processes, leading a five-person team, production support for live users, English and Akan, interfaces shipped in English and Spanish, Claude Code daily with every generated change reviewed and tested before merge",
   },
 ];

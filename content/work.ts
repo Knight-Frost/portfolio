@@ -107,7 +107,7 @@ export const projects: Project[] = [
     image: wyncrestImg,
     when: "2023 to 2025",
     role: "Software Engineer",
-    context: "Early-stage venture",
+    context: "Early-stage venture, taken through private demonstration",
     headline: "Every transaction has a history. Every balance should have an explanation.",
     intro: [
       "Managing a rental property involves considerably more than collecting rent. There are applications to review, agreements to maintain, repairs to coordinate, payments to reconcile, and records that must remain accurate long after a transaction has taken place.",
@@ -119,7 +119,7 @@ export const projects: Project[] = [
         body: [
           "I took responsibility for the product’s technical development, building the systems behind property listings, applications, rental agreements, payments, maintenance requests and the messages exchanged between the people involved.",
           "The decision that shaped the most of that work concerned how financial information is recorded.",
-          "When a financial record needs to be corrected in Wyncrest, the original transaction is preserved and a new entry records the correction. A balance is never stored as a number that can be edited; it is calculated from the full list of entries. Engineers call this an append-only ledger. Its practical value is that it can establish not only what someone owes, but how that amount came to be.",
+          "When a financial record needs to be corrected in Wyncrest, the original transaction is preserved and a new entry records the correction. A balance is never stored as a number that can be edited; it is calculated from the full list of entries by a single computation engine, so tenants, landlords and administrators always see the same figure. Engineers call this an append-only ledger. Its practical value is that it can establish not only what someone owes, but how that amount came to be.",
           "Administrative work follows the same reasoning. Permissions are checked on the server rather than trusted to the interface, rent charges are guarded against being recorded twice, and every privileged action is written to an audit log whose entries are chained to one another, so that a missing or altered entry would be evident.",
           "Behind all of it sits a suite of automated tests that runs on every change, with a failing check blocking the merge so that the main branch stays releasable.",
         ],
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     kind: "Camp Application & Records System",
     tagline: "Modernizing the administrative operations of a summer camp.",
     description:
-      "Camp Burnt Gin is an application and records system that replaced a summer camp’s paper-based administration, built for an external client as a Winthrop University senior capstone.",
+      "Camp Burnt Gin is an application and records system that replaced the paper-based administration of a South Carolina Department of Public Health camp for children with special healthcare needs, delivered as a Winthrop University senior capstone.",
     image: campImg,
     when: "2025 to 2026",
     role: "Systems Lead & Client Engagement",
@@ -165,9 +165,9 @@ export const projects: Project[] = [
       {
         heading: "Understanding Before Building",
         body: [
-          "As systems lead on a university development team, I worked directly with the camp director. Our requirements sessions documented a process that had never been written down, and I translated what we learned into a specification the team could build against.",
-          "The resulting application brought camper applications, administrative review, medical records and internal messaging into one system, with separate working areas for staff, administrators and medical reviewers.",
-          "Given what those records contain, confidentiality and appropriate access shaped the design throughout: each role reaches only the records it is permitted to see, and sensitive information is encrypted. The application also works in both English and Spanish, so that Spanish-speaking families can apply in their own language.",
+          "As systems lead, I led the university development team working for the client. I ran requirements sessions with the camp director to document a process that had never been written down, turned what we learned into the architecture plan and written specifications the team built against, then broke the work into tasks and assigned ownership.",
+          "The resulting application replaced the paper forms with an 11-section online application and brought administrative review, medical records and internal messaging into the same system, with separate working areas for families, administrators and medical reviewers.",
+          "Given what those records contain, confidentiality and appropriate access shaped the design throughout: each role reaches only the records it is permitted to see, sensitive information is encrypted, accounts are protected by multifactor authentication, rate limiting and lockout, and every access to protected health information is logged. The application also works in both English and Spanish, so that Spanish-speaking families can apply in their own language.",
         ],
       },
       {
@@ -175,7 +175,6 @@ export const projects: Project[] = [
         body: [
           "Delivering working software was only part of the responsibility.",
           "The application went to production on Linux and AWS EC2 once its 231 automated tests passed. After launch, I supported the live system: reproducing reported issues, tracing them through the logs of the interface, application and database, and confirming each fix.",
-          "The handover included an operating handbook and training for camp staff. The aim was to leave the organization with something it could understand, operate and maintain after our university project ended.",
         ],
       },
     ],
@@ -185,10 +184,10 @@ export const projects: Project[] = [
       { figure: "4", text: "User roles, each with defined responsibilities and access permissions." },
       {
         figure: "Client Delivery",
-        text: "Requirements, development, cloud deployment and operating documentation for an external organization.",
+        text: "Requirements, architecture, development, cloud deployment and production support for a state public health client.",
       },
     ],
-    stack: ["React", "TypeScript", "Laravel 12", "PHP 8.3", "MySQL", "AWS EC2", "Linux"],
+    stack: ["React", "TypeScript", "Laravel 12", "PHP 8.3", "MySQL 8", "Nginx", "AWS EC2", "Linux"],
   },
   {
     id: "futureyou",
@@ -263,11 +262,11 @@ export const experience: Role[] = [
     title: "Systems Lead & Client Engagement",
     when: "2025 to 2026",
     summary:
-      "A senior capstone delivered to an external client, replacing a camp’s longstanding paper-based administration with a digital application and records system.",
+      "A senior capstone delivered to a South Carolina Department of Public Health camp, replacing its longstanding paper-based administration with a digital application and records system.",
     points: [
-      "Worked directly with the camp director to establish requirements",
+      "Led the development team and ran requirements sessions with the camp director",
       "Translated existing administrative processes into a working system",
-      "Supported deployment, documentation and the client’s move to digital operations",
+      "Deployed to AWS EC2 and supported the live system in production",
     ],
   },
   {
